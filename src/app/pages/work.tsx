@@ -4,6 +4,8 @@ import { gsap, useGSAP, motionOk } from '@/lib/gsap'
 import { Link } from '@/lib/navigation'
 import { projects, type Project } from '@/lib/content'
 import { PageTitle } from '@/components/page-title'
+import PolaroidLineCarousel from '@/components/ui/polaroid-line-carousel'
+import { designs } from '@/lib/designs'
 
 function WorkRow({ project }: { project: Project }) {
   return (
@@ -75,6 +77,21 @@ export function WorkPage() {
       <ol className="px-5 pb-[clamp(5rem,14vh,10rem)] md:px-10" aria-label="Projects">
         {projects.map((project) => <WorkRow key={project.id} project={project} />)}
       </ol>
+      <section aria-labelledby="work-designs-title" className="mx-5 border-t border-border pb-16 pt-8 md:mx-10 md:pt-12">
+        <h2 id="work-designs-title" className="display text-[clamp(2.75rem,5.4vw,5.75rem)]">Designs by me.</h2>
+        <PolaroidLineCarousel
+          className="mt-8 rounded-[20px]"
+          ariaLabel="Poster and ID card designs"
+          slides={designs}
+          height="clamp(455px, 83svh, 780px)"
+          cardWidth={335}
+          blurredBackdrop
+          background="#030405"
+          ink="#f6f5f2"
+          string="#979695"
+          autoplay={0}
+        />
+      </section>
     </div>
   )
 }
