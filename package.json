@@ -28,7 +28,6 @@
     "motion": "^14.6.0",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
-    "sarvamai": "^1.1.22",
     "simple-icons": "^16.36.0",
     "tailwind-merge": "^3.7.0",
     "three": "^0.180.0"
