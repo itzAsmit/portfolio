@@ -1,17 +1,17 @@
 import { useEffect, useRef } from 'react'
 import { WorksWheel, type WorksWheelItem } from '@/components/ui/works-wheel'
-import algorandId from '../../assets/Designs/Algorand ID Cards.png'
+import algorandId from '../../assets/Designs/Algorand ID Card.png'
 import convenorPost from '../../assets/Designs/Convenor Post.png'
-import hackinverse1 from '../../assets/Designs/Hackinverse Posters (1).png'
-import hackinverse2 from '../../assets/Designs/Hackinverse Posters.png'
-import thumbnail from '../../assets/Designs/Thumbnail.png'
+import hackinverse1 from '../../assets/Designs/Hackinverse Poster I.png'
+import hackinverse2 from '../../assets/Designs/Hackinverse Poster II.png'
+import managementTeamPoster from '../../assets/Designs/Management Team Poster.png'
 
 const designs: WorksWheelItem[] = [
   { title: 'Algorand ID Cards', image: algorandId },
   { title: 'Convenor Post', image: convenorPost },
-  { title: 'Hackinverse Posters (1)', image: hackinverse1 },
-  { title: 'Hackinverse Posters', image: hackinverse2 },
-  { title: 'Thumbnail', image: thumbnail },
+  { title: 'Hackinverse Poster I', image: hackinverse1 },
+  { title: 'Hackinverse Poster II', image: hackinverse2 },
+  { title: 'Management Team Poster', image: managementTeamPoster },
 ]
 
 // Viewport-heights of page scroll consumed per card turned past the front.
