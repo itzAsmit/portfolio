@@ -169,16 +169,19 @@ export function WorksWheel({
     return () => ro.disconnect();
   }, []);
 
+  const compact = stage.w < 688;
   const metrics = React.useMemo(() => {
     const { w, h } = stage;
     // Height is shared by every card; each card's width follows its own
     // aspect, capped by the stage so a panorama can't span the frame. The
     // ring's spacing math runs off the widest card to stay conservative.
-    const cardH = Math.min(h * CARD_H, (w * CARD_MAX_W) / CARD_RATIO);
-    const widths = aspects.map((a) => Math.min(cardH * a, w * CARD_MAX_W));
+    const maxWidth = w * (compact ? 0.88 : CARD_MAX_W);
+    const sizingAspect = compact ? Math.max(...aspects, 0.01) : CARD_RATIO;
+    const cardH = Math.min(h * (compact ? 0.84 : CARD_H), maxWidth / sizingAspect);
+    const widths = aspects.map((a) => Math.min(cardH * a, maxWidth));
     const cardW = Math.max(...widths, 1);
     const drumR = cardH * DRUM;
-    const ringR = cardH * RING_R;
+    const ringR = compact ? Math.min(cardH * RING_R, w * 0.29, h * 0.29) : cardH * RING_R;
     // Shrink the ring's cards until the circle reads as a closed loop rather
     // than beads on a wire, however many pieces the wheel is given.
     const ringScale = count
@@ -189,14 +192,14 @@ export function WorksWheel({
       cardH,
       widths,
       ringR,
-      ringScale,
+      ringScale: compact ? Math.min(ringScale, (Math.min(w, h) * 0.38) / Math.max(cardH, 1)) : ringScale,
       drumR,
       bow: cardH * BOW,
       depth: cardH * LENS,
-      title: cardH * TITLE,
+      title: compact ? clamp(w * 0.045, 14, 20) : cardH * TITLE,
       index: cardH * INDEX,
     };
-  }, [stage, count, aspects]);
+  }, [stage, count, aspects, compact]);
 
   // One pass per frame: ease toward the scroll's target, then write every
   // transform.
@@ -263,7 +266,7 @@ export function WorksWheel({
     <section
       aria-label={label}
       className={cn(
-        "bg-background text-foreground relative isolate h-full min-h-[24rem] w-full overflow-hidden select-none",
+        "bg-background text-foreground relative isolate h-full w-full overflow-hidden select-none md:min-h-[24rem]",
         className,
       )}
       {...props}
@@ -274,7 +277,7 @@ export function WorksWheel({
         role="listbox"
         aria-label={label}
         aria-activedescendant={`works-wheel-${active}`}
-        className="focus-visible:outline-foreground absolute inset-0 outline-none focus-visible:outline-2 focus-visible:-outline-offset-4"
+        className={cn("focus-visible:outline-foreground absolute inset-0 outline-none focus-visible:outline-2 focus-visible:-outline-offset-4", compact && "bottom-8 overflow-hidden")}
         style={{ perspective: `${metrics.depth}px` }}
         onKeyDown={(event) => {
           // The owner scrolls the page, the page turns the wheel.
@@ -309,7 +312,7 @@ export function WorksWheel({
                     marginTop: -metrics.cardH / 2,
                   }}
                 >
-                  <span className="bg-muted shadow-foreground/12 relative block size-full overflow-hidden rounded-lg shadow-[0_18px_40px_-18px_var(--tw-shadow-color)]">
+                  <span className="bg-muted shadow-foreground/12 relative block size-full overflow-hidden rounded-[5px] shadow-[0_18px_40px_-18px_var(--tw-shadow-color)]">
                     <img
                       ref={(node) => {
                         readAspect(i, node);
@@ -355,38 +358,42 @@ export function WorksWheel({
           proportions inside a card as well as at full bleed. */}
       <div
         ref={labelRef}
-        className="pointer-events-none absolute -z-10 inset-0 grid place-items-center tracking-tight"
+        className={cn("pointer-events-none absolute -z-10 inset-0 grid place-items-center tracking-tight", compact && "bottom-8")}
         style={{ fontSize: metrics.title }}
       >
         {label}
       </div>
       <div
         ref={titleRef}
-        className="pointer-events-none absolute top-1/2 left-[8%] -translate-y-1/2 tracking-tight opacity-0"
+        className={cn("pointer-events-none absolute tracking-tight opacity-0", compact ? "inset-x-0 bottom-1 text-center" : "top-1/2 left-[8%] -translate-y-1/2")}
         style={{ fontSize: metrics.title }}
       >
         {items[active]?.title}
       </div>
 
-      <ol
-        className="text-muted-foreground absolute top-[7.5%] right-[2.5%] text-right leading-[1.75]"
-        style={{ fontSize: metrics.index }}
-      >
-        {items.map((item, i) => (
-          <li key={item.title}>
-            <button
-              type="button"
-              onClick={() => onSeek?.(i)}
-              className={cn(
-                "focus-visible:outline-foreground cursor-pointer transition-colors outline-none focus-visible:outline-1",
-                i === active && "text-foreground font-medium",
-              )}
-            >
-              {item.title}
-            </button>
-          </li>
-        ))}
-      </ol>
+      {!compact && (
+        <ol
+          className="text-muted-foreground absolute top-[7.5%] right-[2.5%] text-right leading-[1.75]"
+          style={{ fontSize: metrics.index }}
+        >
+          {items.map((item, i) => (
+            <li key={item.title}>
+              <button
+                type="button"
+                aria-label={item.title}
+                aria-current={i === active ? "true" : undefined}
+                onClick={() => onSeek?.(i)}
+                className={cn(
+                  "focus-visible:outline-foreground cursor-pointer transition-colors outline-none focus-visible:outline-1",
+                  i === active && "text-foreground font-medium",
+                )}
+              >
+                {item.title}
+              </button>
+            </li>
+          ))}
+        </ol>
+      )}
     </section>
   );
 }
