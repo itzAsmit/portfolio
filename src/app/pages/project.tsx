@@ -234,8 +234,8 @@ function CaseStudyPage({ project, study, filmLink }: { project: Project; study: 
   const root = useRef<HTMLElement>(null)
   const viewer = useRef<HTMLDialogElement>(null)
   const [zoom, setZoom] = useState<Shot | null>(null)
-  const next = projects[(projects.indexOf(project) + 1) % projects.length]
   const cover = study.cover ?? project.cover
+  const isKinetiq = project.id === 'kinetiq'
 
   useEffect(() => {
     const dialog = viewer.current
@@ -273,11 +273,21 @@ function CaseStudyPage({ project, study, filmLink }: { project: Project; study: 
     <article ref={root} aria-labelledby="page-title">
       <div aria-hidden="true" className="project-progress pointer-events-none fixed inset-x-0 top-[var(--header-height)] z-40 h-[3px] origin-left scale-x-0" style={{ backgroundColor: project.color }} />
       <header className="project-hero relative overflow-hidden" style={{ backgroundColor: project.color, color: project.ink }}>
-        <div className="relative flex min-h-[92svh] flex-col px-5 pb-10 pt-[calc(var(--header-height)+1.75rem)] md:px-10 md:pb-12">
+        <div className={cn(
+          'relative px-5 pb-10 pt-[calc(var(--header-height)+1.75rem)] md:px-10 md:pb-12',
+          isKinetiq
+            ? 'grid gap-y-6 md:grid-cols-[42%_1fr] md:items-center md:gap-x-[4%]'
+            : 'flex min-h-[92svh] flex-col',
+        )}>
           <Link to="#work" className="relative z-10 inline-flex w-fit items-center gap-2 rounded-full py-2 text-[15px] font-semibold hover:underline">
             <ArrowLeft aria-hidden="true" className="size-4" strokeWidth={2} /> All work
           </Link>
-          <figure className="project-art-wrap relative mt-6 md:absolute md:inset-y-0 md:right-0 md:mt-0 md:flex md:w-[54%] md:items-center md:justify-center md:pr-10 md:pt-[var(--header-height)]">
+          <figure className={cn(
+            'project-art-wrap relative',
+            isKinetiq
+              ? 'md:col-start-2 md:row-start-2'
+              : 'mt-6 md:absolute md:inset-y-0 md:right-0 md:mt-0 md:flex md:w-[54%] md:items-center md:justify-center md:pr-10 md:pt-[var(--header-height)]',
+          )}>
             <img
               src={cover.src}
               alt={cover.alt}
@@ -289,7 +299,7 @@ function CaseStudyPage({ project, study, filmLink }: { project: Project; study: 
               className={cn('project-art mx-auto block h-auto w-[min(100%,calc(60svh*var(--ratio)))] md:w-[min(100%,calc((92svh-var(--header-height)-6rem)*var(--ratio)))]', screen)}
             />
           </figure>
-          <div className="relative z-10 mt-auto pt-8 md:w-[42%]">
+          <div className={cn('relative z-10', isKinetiq ? 'md:col-start-1 md:row-start-2' : 'mt-auto pt-8 md:w-[42%]')}>
             <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
               <p className="text-[15px] font-medium">{project.category}</p>
               <p className="rounded-full border border-current px-2.5 py-0.5 text-[13px] font-semibold">{study.full ? 'Full case study' : 'Short version'}</p>
@@ -337,8 +347,8 @@ function CaseStudyPage({ project, study, filmLink }: { project: Project; study: 
         </div>
       </header>
 
-      <div className="project-body grid gap-12 px-5 py-[clamp(4rem,12vh,8rem)] md:grid-cols-12 md:gap-8 md:px-10">
-        <dl className="project-block grid content-start gap-7 md:sticky md:top-[calc(var(--header-height)+2rem)] md:col-span-3 md:self-start">
+      <div className={cn('project-body grid gap-12 px-5 md:grid-cols-12 md:gap-8 md:px-10', isKinetiq ? 'py-10 md:py-12' : 'py-[clamp(4rem,12vh,8rem)]')}>
+        <dl className={cn('grid content-start gap-7 md:sticky md:top-[calc(var(--header-height)+2rem)] md:col-span-3 md:self-start', !isKinetiq && 'project-block')}>
           {[
             ['My role', project.role],
             ['Team', project.team],
@@ -382,7 +392,7 @@ function CaseStudyPage({ project, study, filmLink }: { project: Project; study: 
         </dl>
 
         <div className="md:col-span-8 md:col-start-5">
-          <p className="project-block max-w-[30ch] text-[clamp(1.5rem,2.4vw,2.4rem)] font-semibold leading-tight tracking-[-0.02em]">{project.description}</p>
+          <p className={cn('max-w-[30ch] text-[clamp(1.5rem,2.4vw,2.4rem)] font-semibold leading-tight tracking-[-0.02em]', !isKinetiq && 'project-block')}>{project.description}</p>
 
           <section className="project-block mt-20" aria-labelledby="problem-title">
             <h2 id="problem-title" className={heading}>The problem</h2>
@@ -532,8 +542,6 @@ function CaseStudyPage({ project, study, filmLink }: { project: Project; study: 
         </div>
       </div>
 
-      <NextProject project={next} />
-
       <dialog
         ref={viewer}
         aria-label={zoom?.alt}
@@ -594,7 +602,7 @@ function ProjectGate({ project, onUnlock }: { project: Project; onUnlock: () => 
 
   return (
     <article ref={root} aria-labelledby="page-title" style={{ backgroundColor: project.color, color: project.ink }}>
-      <div className="flex min-h-[100svh] flex-col px-5 pb-10 pt-[calc(var(--header-height)+1.75rem)] md:px-10 md:pb-12">
+      <div className="flex min-h-[90svh] flex-col px-5 pb-10 pt-[calc(var(--header-height)+1.75rem)] md:px-10 md:pb-12">
         <Link to="#work" className="inline-flex w-fit items-center gap-2 rounded-full py-2 text-[15px] font-semibold hover:underline">
           <ArrowLeft aria-hidden="true" className="size-4" strokeWidth={2} /> All work
         </Link>
@@ -658,6 +666,7 @@ function ProjectGate({ project, onUnlock }: { project: Project; onUnlock: () => 
 
 export function ProjectPage({ id, film = false }: { id: ProjectId; film?: boolean }) {
   const project = projectById(id)
+  const next = projects[(projects.indexOf(project) + 1) % projects.length]
   const [unlocks, setUnlocks] = useState(0)
   const study = project.locked ? openedStudy(id) : project
 
@@ -667,6 +676,12 @@ export function ProjectPage({ id, film = false }: { id: ProjectId; film?: boolea
     document.getElementById('main')?.focus({ preventScroll: true })
   }, [unlocks])
 
-  if (study) return <CaseStudyPage project={project} study={study} filmLink={film} />
-  return <ProjectGate project={project} onUnlock={() => setUnlocks((count) => count + 1)} />
+  return (
+    <>
+      {study
+        ? <CaseStudyPage project={project} study={study} filmLink={film} />
+        : <ProjectGate project={project} onUnlock={() => setUnlocks((count) => count + 1)} />}
+      <NextProject project={next} />
+    </>
+  )
 }
