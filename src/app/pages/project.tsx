@@ -7,6 +7,7 @@ import { isSealed, isSecure, openedStudy, preloadSealed, unlockStudy } from '@/l
 import { setModalTarget } from '@/lib/modal-target'
 import type { ProjectId } from '@/lib/routes.js'
 import { PageTitle } from '@/components/page-title'
+import { TerminalCommand } from '@/components/terminal-command'
 import { WatchFilm } from '@/components/film-player'
 import { FlowButton } from '@/components/ui/flow-button'
 import { MetricValue } from '@/sections/work'
@@ -291,7 +292,7 @@ function CaseStudyPage({ project, study, filmLink }: { project: Project; study: 
           <div className="relative z-10 mt-auto pt-8 md:w-[42%]">
             <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
               <p className="text-[15px] font-medium">{project.category}</p>
-              <p className="rounded-full border border-current px-2.5 py-0.5 text-[13px] font-semibold">Short version</p>
+              <p className="rounded-full border border-current px-2.5 py-0.5 text-[13px] font-semibold">{study.full ? 'Full case study' : 'Short version'}</p>
             </div>
             <PageTitle className="mt-4 text-[clamp(2.75rem,5.4vw,6rem)] leading-[0.88]">{project.name}</PageTitle>
             <p className="mt-5 max-w-[22ch] text-[clamp(1.35rem,2.1vw,2.1rem)] font-semibold leading-tight tracking-[-0.02em]">{project.headline}</p>
@@ -394,7 +395,7 @@ function CaseStudyPage({ project, study, filmLink }: { project: Project; study: 
           {study.contrast && <Contrast groups={study.contrast} />}
 
           <section className="mt-20" aria-labelledby="decisions-title">
-            <h2 id="decisions-title" className={cn('project-block', heading)}>Key decisions</h2>
+            <h2 id="decisions-title" className={cn('project-block', heading)}>{study.installation ? 'How it works' : 'Key decisions'}</h2>
             <ol>
               {study.decisions.map((decision, index) => (
                 <li key={decision.title} className="project-block mt-10 border-t border-border pt-8">
@@ -445,6 +446,57 @@ function CaseStudyPage({ project, study, filmLink }: { project: Project; study: 
             </section>
           )}
 
+          {study.installation && (
+            <section className="project-block mt-20" aria-labelledby="installation-title">
+              <h2 id="installation-title" className={heading}>Install {project.name}</h2>
+              <p className={body}>{study.installation.requirements}</p>
+              <div className="mt-6 grid gap-5">
+                {study.installation.platforms.map(({ name, commands }) => (
+                  <div key={name}>
+                    <h3 className="mb-2 font-semibold">{name}</h3>
+                    <TerminalCommand command={commands} label={`${name} prerequisites`} />
+                  </div>
+                ))}
+              </div>
+              <h3 className="mt-10 text-xl font-bold">Install the CLI</h3>
+              <p className="mb-4 mt-2">Open a new terminal and run these commands on your system.</p>
+              <TerminalCommand command={`${study.installation.command}\nuv tool update-shell`} label="installation commands" />
+            </section>
+          )}
+
+          {study.installation && (
+            <section className="project-block mt-20" aria-labelledby="usage-title">
+              <h2 id="usage-title" className={heading}>Using {project.name}</h2>
+              <p className="mb-3 mt-4">Open a fresh terminal and run this command to launch the main menu.</p>
+              <TerminalCommand command={study.installation.launch} label={`command to launch ${project.name}`} />
+              <p className={body}>{study.installation.firstRun}</p>
+              <h3 className="mt-10 text-xl font-bold">Main menu</h3>
+              <p className="mb-4 mt-2">Use ↑ and ↓ to move, then press Enter. You can also press a shortcut below.</p>
+              <dl className="divide-y divide-border border-y border-border">
+                {study.installation.menu.map(({ key, action, usage }) => (
+                  <div key={key} className="grid items-baseline gap-1 py-4 sm:grid-cols-[14rem_1fr] sm:gap-5">
+                    <dt className="flex items-center gap-3 font-semibold">
+                      <kbd className="grid size-7 shrink-0 place-items-center rounded-md border border-border bg-secondary font-mono text-sm">{key}</kbd>
+                      {action}
+                    </dt>
+                    <dd className="pl-10 leading-relaxed text-muted-foreground sm:pl-0">{usage}</dd>
+                  </div>
+                ))}
+              </dl>
+              <h3 className="mt-10 text-xl font-bold">Direct commands</h3>
+              <p className="mt-2">Run these from your terminal to skip the menu.</p>
+              <dl className="mt-6 grid gap-6">
+                {study.installation.commands.map(({ command, usage }) => (
+                  <div key={command}>
+                    <dt><TerminalCommand command={command} label={command} /></dt>
+                    <dd className="mt-2 leading-relaxed text-muted-foreground">{usage}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p className={body}>{study.installation.output}</p>
+            </section>
+          )}
+
           {project.stack && (
             <section className="project-block mt-20" aria-labelledby="stack-title">
               <h2 id="stack-title" className="text-[15px] font-semibold text-muted-foreground">Built with</h2>
@@ -465,16 +517,18 @@ function CaseStudyPage({ project, study, filmLink }: { project: Project; study: 
             {study.takeaway.body && <p className={body}>{study.takeaway.body}</p>}
           </section>
 
-          <section className="project-block mt-16 rounded-[20px] border border-border p-6 md:p-8" aria-labelledby="full-title">
-            <h2 id="full-title" className="text-[15px] font-semibold text-muted-foreground">This is the short version</h2>
-            <p className="mt-3 max-w-[40ch] text-[clamp(1.15rem,1.5vw,1.35rem)] font-semibold leading-snug">The full case study goes deeper into the process and the trade-offs behind each decision. I’m happy to walk you through it.</p>
-            <a
-              href={`mailto:${email}?subject=${encodeURIComponent(`Full case study: ${project.name}`)}`}
-              className="mt-5 inline-flex items-center gap-1.5 text-[17px] font-semibold underline decoration-1 underline-offset-[6px] hover:decoration-2"
-            >
-              Ask for the full case study <ArrowUpRight aria-hidden="true" className="size-4" strokeWidth={2} />
-            </a>
-          </section>
+          {!study.full && (
+            <section className="project-block mt-16 rounded-[20px] border border-border p-6 md:p-8" aria-labelledby="full-title">
+              <h2 id="full-title" className="text-[15px] font-semibold text-muted-foreground">This is the short version</h2>
+              <p className="mt-3 max-w-[40ch] text-[clamp(1.15rem,1.5vw,1.35rem)] font-semibold leading-snug">The full case study goes deeper into the process and the trade-offs behind each decision. I’m happy to walk you through it.</p>
+              <a
+                href={`mailto:${email}?subject=${encodeURIComponent(`Full case study: ${project.name}`)}`}
+                className="mt-5 inline-flex items-center gap-1.5 text-[17px] font-semibold underline decoration-1 underline-offset-[6px] hover:decoration-2"
+              >
+                Ask for the full case study <ArrowUpRight aria-hidden="true" className="size-4" strokeWidth={2} />
+              </a>
+            </section>
+          )}
         </div>
       </div>
 

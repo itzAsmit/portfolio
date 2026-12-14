@@ -4,6 +4,7 @@ import { parseRoute, routeKey, routeTitle } from './routes.js'
 
 test('reading routes stay compatible with the previous portfolio', () => {
   assert.deepEqual(parseRoute('#work'), { page: 'work' })
+  assert.deepEqual(parseRoute('#work/kinetiq'), { page: 'project', id: 'kinetiq' })
   assert.deepEqual(parseRoute('#about'), { page: 'about' })
   assert.deepEqual(parseRoute('#resume'), { page: 'about' })
   assert.deepEqual(parseRoute('#work/portal'), { page: 'project', id: 'bot' })

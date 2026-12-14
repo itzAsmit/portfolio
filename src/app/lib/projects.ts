@@ -1,4 +1,7 @@
 import type { ProjectId } from './routes.js'
+import kinetiqTerminal from '../../assets/kinetiq/terminal.png'
+import kinetiqFindStream from '../../assets/kinetiq/find_stream.png'
+import kinetiqPostGeneration from '../../assets/kinetiq/post_generation.png'
 import ghostCover from '../../assets/work/ghost-cover.svg'
 import androidStudioLogo from '../../assets/tech/androidstudio.svg'
 import firebaseLogo from '../../assets/tech/firebase.svg'
@@ -45,6 +48,17 @@ export type Flow = { label: string; steps: string[] }
 export type Film = { src: string; poster: string; captions: string; duration: string; key?: string; iv?: string }
 
 export type CaseStudy = {
+  full?: boolean
+  installation?: {
+    command: string
+    requirements: string
+    platforms: { name: string; commands: string }[]
+    launch: string
+    firstRun: string
+    menu: { key: string; action: string; usage: string }[]
+    commands: { command: string; usage: string }[]
+    output: string
+  }
   problem: { body: string; stats?: Metric[]; quote?: Quote }
   insight: string
   contrast?: { title: string; items: string[]; keep: boolean }[]
@@ -89,9 +103,155 @@ type Teaser = {
 // Locked case studies live encrypted in src/protected/<id> and open with a password.
 export type Project = Teaser & ((CaseStudy & { locked?: never }) | { locked: true })
 
-// Screens come from Asmit's Figma case studies and, for earlier work, his previous portfolio. Figures are the ones those sources and his resume report.
-// Club Seals is a design challenge: its screens come from its prototype and its figures describe the work, not results.
+const kinetiqScreenshot: Shot = {
+  src: kinetiqTerminal,
+  alt: 'Kinetiq running in PowerShell with Codex selected and the Clip a video or stream option highlighted',
+  width: 1282,
+  height: 597,
+}
+
 export const projects: Project[] = [
+  {
+    id: 'kinetiq',
+    name: 'Kinetiq',
+    category: 'Open source · Video editing CLI',
+    headline: 'Turn hours into highlights.',
+    description: 'Give Kinetiq a stream link or a recording. It finds the best moments, keeps the action and facecam in frame, and exports vertical clips with word-by-word captions.',
+    summary: 'A local-first video editor that turns a stream link or a recording into captioned vertical clips, straight from the terminal.',
+    role: 'Creator & developer',
+    organization: 'Personal project',
+    timeline: 'December 2026',
+    status: 'Open source · macOS, Windows and Linux',
+    team: 'Solo',
+    scope: 'Terminal interface, speech recognition, highlight ranking, audio sync and video rendering',
+    source: 'https://github.com/itzAsmit/Kinetiq',
+    color: '#98f2d4',
+    ink: '#062520',
+    cover: kinetiqScreenshot,
+    metrics: [
+      { value: '15–59s', label: 'Clip length' },
+      { value: '9:16', label: 'Vertical video' },
+      { value: '4', label: 'AI CLI options' },
+    ],
+    full: true,
+    installation: {
+      command: 'uv tool install git+https://github.com/itzAsmit/Kinetiq.git',
+      requirements: 'Start with a recent version of Python and at least 3 GB of free space. On Linux, install Git, uv, FFmpeg and FFprobe using your distribution’s package manager or the tools’ own installers. For YouTube downloads, add Deno or Node.js. On macOS and Windows, use the commands below for any tools you need.',
+      platforms: [
+        { name: 'macOS · Homebrew', commands: 'brew install git uv ffmpeg deno' },
+        { name: 'Windows · PowerShell', commands: 'winget install Git.Git\nwinget install astral-sh.uv\nwinget install Gyan.FFmpeg\nwinget install DenoLand.Deno' },
+      ],
+      launch: 'kinetiq',
+      firstRun: 'On first launch, Kinetiq checks your tools, downloads the speech and face detection models, and lets you choose an AI assistant. For automatic ranking, sign in to Antigravity CLI, Claude Code, Codex or OpenCode. You can search for streams without one.',
+      menu: [
+        { key: '1', action: 'Clip a video or stream', usage: 'Paste a link or file path, choose how many clips you want and optionally describe what to look for.' },
+        { key: '2', action: 'Find streams', usage: 'Enter a topic and the number of streams to list.' },
+        { key: '3', action: 'Find and clip', usage: 'Search by topic, then automatically render highlights from the results.' },
+        { key: '4', action: 'Change model', usage: 'Switch your AI tool and choose an available model.' },
+        { key: '5', action: 'Check & repair', usage: 'Check models, dependencies and GPU support, then install missing tools.' },
+        { key: 'Q', action: 'Quit', usage: 'Exit Kinetiq and return to your shell.' },
+      ],
+      commands: [
+        { command: 'kinetiq clip "match.mp4" --clips 3', usage: 'Make up to three clips. Replace match.mp4 with your file path or video URL.' },
+        { command: 'kinetiq find --topic "Valorant"', usage: 'List recent Valorant streams so you can choose a recording.' },
+        { command: 'kinetiq clip --find --topic "Fortnite" --count 5', usage: 'Find up to five Fortnite streams and clip each one.' },
+        { command: 'kinetiq clip "match.mp4" --focus "last-round comebacks" --repick', usage: 'Pick new moments from the same recording using the cached transcript.' },
+        { command: 'kinetiq doctor', usage: 'Check the installation and report missing tools.' },
+        { command: 'kinetiq setup', usage: 'Install dependencies and download the required models.' },
+        { command: 'kinetiq update', usage: 'Check for a newer release and update Kinetiq.' },
+        { command: 'kinetiq clip --help', usage: 'See all clipping options, including layout, language and time range.' },
+      ],
+      output: 'Open Kinetiq Outputs in your Downloads folder. Each recording has its own folder with the clips, previews, posting copy and edit metadata.',
+    },
+    problem: {
+      body: 'A streamer wins a round and the chat explodes. The reaction lasts five seconds, but the line that makes it funny came twenty seconds earlier. Finding both moments in a long recording is the first job. Then an editor has to fit the gameplay and the facecam on a phone screen, time the captions and export the clip. I wanted to make that whole first pass from one terminal window.',
+    },
+    insight: 'The loudest second tells you where to look. The transcript tells you where to start the story.',
+    decisions: [
+      {
+        title: 'Start with whatever the creator has',
+        body: 'Someone with a recording can drop in a file path. Someone following a live event can paste a link, search by topic or check a watchlist. I put those choices in an interactive menu alongside the model picker and a repair tool. The same actions work as commands, so a repeat run can skip the menu.',
+        shots: [
+          {
+            ...kinetiqScreenshot,
+            caption: 'The main menu after setup. The status line confirms the tools are ready, and the menu shows which AI will rank the clips.',
+          },
+          {
+            src: kinetiqFindStream,
+            alt: 'Kinetiq showing a three-hour, 21-minute YouTube stream by Windah Basudara in the GTA 6 search results',
+            width: 1920,
+            height: 1007,
+            caption: 'A search for “GTA 6” returns one stream here. The title, runtime and view count help the creator decide whether to clip it.',
+          },
+        ],
+      },
+      {
+        title: 'Listen before downloading the footage',
+        body: 'For a stream link, Kinetiq checks the available formats and locks in the highest HD resolution before fetching audio. Whisper tiny transcribes it locally in ten-minute blocks. I cache each block so a two-hour recording takes twelve reusable passes. If the run stops during the last block, the first eleven are already on disk. Local recordings stay in place.',
+        flows: [
+          { label: 'How a stream becomes a clip', steps: ['Check quality', 'Cache audio', 'Transcribe', 'Rank moments', 'Render clips'] },
+        ],
+        shots: [],
+      },
+      {
+        title: 'Give the model context and the editor control',
+        body: 'I tag the transcript when the audio jumps by 7 dB or a YouTube chat replay moves at three times its usual pace. Kinetiq sends the annotated text and the creator’s brief to their chosen AI tool in ten-minute windows. Each window shares twenty seconds with the next, so a joke that starts just before the boundary can still land in the same passage.',
+        shots: [],
+      },
+      {
+        title: 'Keep the strongest cut of each moment',
+        body: 'The model suggests timestamps, a score and a reason for each pick. Kinetiq moves the cuts to word boundaries and rejects a candidate if it overlaps an accepted one by two seconds or more. In automatic mode, a top score of 88 sets the cutoff for extra clips at 66. That lets a request for three highlights return one strong clip when the rest fall short.',
+        shots: [],
+      },
+      {
+        title: 'Keep the reaction in sync',
+        body: 'Once the shortlist is ready, Kinetiq fetches the selected HD segments with five extra seconds on either side. I match the sound in each segment against the cached audio to correct for a download that started early or late. When the match is weak, Kinetiq uses the requested timing and warns the editor. A second Whisper pass times the captions against the actual cut, with Romanized Hinglish available for Hindi speech.',
+        shots: [],
+      },
+      {
+        title: 'Choose the frame for each scene',
+        body: 'A center crop can cut the streamer out of their own highlight. I use OpenCV to track faces across sampled frames. A single speaker gets a crop that follows them. A small facecam can sit above the gameplay. When several people share the frame or the camera is hard to locate, a blurred background preserves the full shot. The creator can also choose a layout or specify the camera position.',
+        shots: [],
+      },
+      {
+        title: 'Render and check the final cut',
+        body: 'FFmpeg combines the layout, title and captions, then levels the audio to −14 LUFS. Kinetiq uses a hardware encoder when available and falls back to the CPU. I save three frames from each finished clip side by side so the editor can spot a misplaced crop or a caption covering the action before watching the full export.',
+        shots: [],
+      },
+    ],
+    result: {
+      title: 'A folder the creator can review',
+      body: 'Kinetiq exports vertical MP4s with a title bar, timed captions and normalized audio. Each clip comes with a three-frame preview for a quick framing check. POSTING.md collects titles, captions, hashtags and source timestamps. For a closer look, clips.json records the score, layout, source resolution and audio match confidence behind each cut.',
+      shots: [
+        {
+          src: kinetiqPostGeneration,
+          alt: 'Kinetiq output summary listing two saved clips, their scores, durations, filenames and output folder',
+          width: 1920,
+          height: 1007,
+          caption: 'From a 32-minute recording, Kinetiq picked two of nine candidate moments and saved clips lasting 40.8 and 54 seconds.',
+        },
+      ],
+      metrics: [
+        { value: '1080 × 1920', label: 'Output resolution' },
+        { value: '60 fps', label: 'Maximum frame rate' },
+        { value: '−14 LUFS', label: 'Default loudness target' },
+      ],
+    },
+    stack: [
+      { name: 'Python' },
+      { name: 'Rich' },
+      { name: 'yt-dlp' },
+      { name: 'faster-whisper' },
+      { name: 'NumPy' },
+      { name: 'OpenCV', logo: opencvLogo },
+      { name: 'FFmpeg' },
+      { name: 'FFprobe' },
+    ],
+    takeaway: {
+      line: 'The most useful edit is the one a creator can easily change.',
+      body: 'A good highlight still depends on taste. Keeping the transcript, timestamps and framing decisions available makes it practical to ask for a different moment, check a cut against the original or try another layout before publishing.',
+    },
+  },
   {
     id: 'ghostview',
     name: 'Ghost View',
@@ -102,8 +262,8 @@ export const projects: Project[] = [
     role: 'Developer',
     organization: 'Synchronicity Season 2',
     status: 'Open source',
-    team: 'Solo, end to end',
-    scope: 'Android app, Jetpack Compose, camera pipeline, YOLOv8 and MediaPipe detection, Flask vision API, Firebase Firestore',
+    team: 'Independent exploration',
+    scope: 'Android · AI privacy',
     metrics: [
       { value: 'Real time', label: 'Physical privacy detection through the front camera' },
       { value: 'Zero', label: 'Screenshots or recordings get through on device' },

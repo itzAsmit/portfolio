@@ -1,4 +1,4 @@
-export type ProjectId = 'ghostview' | 'bot' | 'esport'
+export type ProjectId = 'kinetiq' | 'ghostview' | 'bot' | 'esport'
 
 export type Route =
   | { page: 'home'; anchor?: string }

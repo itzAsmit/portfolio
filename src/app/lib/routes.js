@@ -1,4 +1,4 @@
-export const projectIds = ['ghostview', 'bot', 'esport']
+export const projectIds = ['kinetiq', 'ghostview', 'bot', 'esport']
 
 // Earlier placeholder projects and ids removed from the site; old links to them land on the Work index.
 const retiredIds = ['hello', 'vr', 'copilot', 'sms-organizer', 'travel-map', 'trip-planning', 'club-seals']

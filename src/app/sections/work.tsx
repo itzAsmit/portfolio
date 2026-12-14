@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, Captions, ScanFace, Scissors } from 'lucide-react'
 import { gsap, SplitText, useGSAP, cinematic, motionOk } from '@/lib/gsap'
 import { useNavigation } from '@/lib/navigation'
 import { featuredProjects, splitChange, type Metric, type Project } from '@/lib/content'
@@ -8,6 +8,12 @@ import { FlowButton } from '@/components/ui/flow-button'
 import { cn } from '@/lib/utils'
 
 const stackQuery = '(min-width: 768px) and (min-height: 640px)'
+
+const kinetiqFeatures = [
+  { icon: Scissors, label: 'AI highlights' },
+  { icon: ScanFace, label: 'Face tracking' },
+  { icon: Captions, label: 'Auto captions' },
+]
 
 function offsetWithin(element: HTMLElement, ancestor: HTMLElement) {
   let x = 0
@@ -47,6 +53,7 @@ function ChapterMetric({ metric }: { metric: Metric }) {
 
 function Chapter({ project, index }: { project: Project; index: number }) {
   const film = project.locked ? undefined : project.film
+  const isKinetiq = project.id === 'kinetiq'
   return (
     <article
       className={cn('chapter relative overflow-hidden', index > 0 && 'md:rounded-t-[28px]')}
@@ -55,17 +62,31 @@ function Chapter({ project, index }: { project: Project; index: number }) {
       data-index={index}
     >
       <div className="relative flex min-h-[100svh] flex-col px-5 pb-8 pt-[calc(var(--header-height)+2.5rem)] md:px-10 md:pb-10">
-        <div className="relative z-10 flex flex-1 flex-col md:w-[44%]">
+        <div className={cn('relative z-10 flex flex-1 flex-col md:w-[44%]', isKinetiq && 'lg:w-[40%]')}>
           <h3 id={`chapter-${project.id}`} className="chapter-title display text-[clamp(3rem,7vw,8.5rem)]">{project.name}</h3>
           <p className="mt-5 max-w-[22ch] text-[clamp(1.35rem,2.1vw,2.1rem)] font-semibold leading-tight tracking-[-0.02em]">{project.headline}</p>
           <p className="mt-4 max-w-[44ch] text-[17px] leading-relaxed">{project.description}</p>
+
+          {isKinetiq && (
+            <div className="my-auto max-w-[34rem] pt-6">
+              <ul aria-label="Kinetiq features" className="grid grid-cols-3 gap-2">
+                {kinetiqFeatures.map(({ icon: Icon, label }) => (
+                  <li key={label} className="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-current/15 bg-white/25 px-1 py-3 text-center text-[13px] font-semibold leading-tight xl:flex-row xl:gap-2 xl:text-sm">
+                    <Icon aria-hidden="true" className="size-5 shrink-0" strokeWidth={1.8} />
+                    {label}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-3 text-sm font-semibold">{project.status}</p>
+            </div>
+          )}
 
           <figure className="chapter-figure relative mt-8 md:hidden">
             <img src={project.cover.src} alt={project.cover.alt} width={project.cover.width} height={project.cover.height} loading="lazy" decoding="async" className="w-full rounded-lg shadow-[0_20px_40px_-20px_rgb(0_0_0/0.5)]" />
           </figure>
 
-          <dl className="mt-10 flex flex-wrap gap-x-12 gap-y-6 md:mt-auto md:pt-10">
-            {project.metrics.slice(0, 2).map((metric) => <ChapterMetric key={metric.label} metric={metric} />)}
+          <dl className={cn('flex flex-wrap gap-y-6', isKinetiq ? 'mt-7 gap-x-7 lg:gap-x-12' : 'mt-10 gap-x-12 md:mt-auto md:pt-10')}>
+            {project.metrics.slice(0, isKinetiq ? 3 : 2).map((metric) => <ChapterMetric key={metric.label} metric={metric} />)}
           </dl>
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
             <div className="flex flex-wrap gap-3">
@@ -83,7 +104,7 @@ function Chapter({ project, index }: { project: Project; index: number }) {
           </div>
         </div>
 
-        <figure aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 hidden w-[52%] items-center justify-center pr-10 pt-[var(--header-height)] md:flex">
+        <figure aria-hidden="true" className={cn('pointer-events-none absolute inset-y-0 right-0 hidden w-[52%] items-center justify-center pr-10 pt-[var(--header-height)] md:flex', isKinetiq && 'lg:w-[56%]')}>
           <img
             src={project.cover.src}
             alt=""

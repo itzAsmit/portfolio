@@ -3,34 +3,11 @@ import cameraChip from '../../assets/asmit-user.jpg'
 import candid from '../../assets/asmit-user.jpg'
 import subject from '../../assets/asmit-cutout.png'
 import benchScene from '../../assets/asmit-user.jpg'
-import { projects as sourceProjects } from './projects'
+import { projects } from './projects'
 import type { Endorsement } from './projects'
 import type { ProjectId } from './routes.js'
 
-// Display copy for the template-derived Ghost View; Roaster Bot and Gaming Marathon carry real copy in projects.ts.
-const projectCopy = [
-  {
-    name: 'Ghost View',
-    category: 'Android · AI privacy',
-    headline: 'Privacy beyond the screen.',
-    description: 'Ghost View uses AI monitoring through the front camera to catch someone photographing the screen or reading over a shoulder, and blacks it out in real time.',
-    summary: 'Front-camera AI that detects physical privacy threats and blacks out the screen instantly.',
-    organization: 'Synchronicity Season 2',
-  },
-]
-
-export const projects = sourceProjects.slice(0, 3).map((project, index) => {
-  const copy = projectCopy[index]
-  if (!copy) return project
-  return {
-    ...project,
-    ...copy,
-    role: 'Developer',
-    organization: copy.organization ?? 'Personal project',
-    team: 'Independent exploration',
-    scope: copy.category,
-  }
-})
+export { projects }
 
 export type { CaseStudy, Endorsement, Film, Flow, Metric, Project, Quote, Shot } from './projects'
 export const photos = { cameraPortrait, cameraChip, candid, subject, benchScene }
@@ -132,6 +109,17 @@ export const experience: ExperienceItem[] = [
         role: 'Meetup Ambassador',
         dates: 'Apr 2026 - Sep 2026',
         body: 'Represented Miro as a Meetup Ambassador in the Greater Kolkata community, building brand presence through community meetups and marketing.',
+      },
+    ],
+  },
+  {
+    company: 'ElevenLabs',
+    skills: ['Voice AI', 'Developer Relations', 'Community Building'],
+    positions: [
+      {
+        role: 'Ambassador',
+        dates: 'Dec 2026 - Present',
+        body: 'My favorite moment in a voice demo is when someone interrupts the AI mid-sentence and it listens. As an ElevenLabs Ambassador, I help developers and creators experiment with timing, tone and the little pauses that make a conversation feel human.',
       },
     ],
   },
