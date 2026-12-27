@@ -1,7 +1,14 @@
 import type { ProjectId } from './routes.js'
 import kinetiqTerminal from '../../assets/kinetiq/terminal.png'
+import kinetiqArchitecture from '../../assets/kinetiq/diagram.webp'
 import kinetiqFindStream from '../../assets/kinetiq/find_stream.png'
 import kinetiqPostGeneration from '../../assets/kinetiq/post_generation.png'
+import pythonLogo from '../../assets/tech/python.svg'
+import richLogo from '../../assets/tech/rich.svg'
+import ytDlpLogo from '../../assets/tech/yt-dlp.svg'
+import whisperLogo from '../../assets/tech/faster-whisper.svg'
+import numpyLogo from '../../assets/tech/numpy.svg'
+import ffmpegLogo from '../../assets/tech/ffmpeg.svg'
 import ghostCover from '../../assets/work/ghost-cover.svg'
 import androidStudioLogo from '../../assets/tech/androidstudio.svg'
 import firebaseLogo from '../../assets/tech/firebase.svg'
@@ -11,6 +18,7 @@ import cloudinaryLogo from '../../assets/tech/cloudinary.svg'
 import kotlinLogo from '../../assets/tech/kotlin.svg'
 import mediapipeLogo from '../../assets/tech/mediapipe.svg'
 import gradleLogo from '../../assets/tech/gradle.svg'
+import yoloLogo from '../../assets/tech/yolo.svg'
 import botCoverLocked from '../../assets/work/bot-cover-locked.svg'
 import gmCover from '../../assets/work/gm_cover.png'
 import gmLeaderboard from '../../assets/work/leaderboard.png'
@@ -35,6 +43,7 @@ import framerLogo from '../../assets/tech/framer.svg'
 import threeLogo from '../../assets/tech/threedotjs.svg'
 import reactHookFormLogo from '../../assets/tech/reacthookform.svg'
 import vitestLogo from '../../assets/tech/vitest.svg'
+import rechartsLogo from '../../assets/tech/recharts.svg'
 
 export type Metric = { value: string; label: string }
 export type Shot = { src: string; alt: string; width: number; height: number; caption?: string }
@@ -49,6 +58,7 @@ export type Film = { src: string; poster: string; captions: string; duration: st
 
 export type CaseStudy = {
   full?: boolean
+  architecture?: Shot & { stages: { title: string; body: string }[] }
   installation?: {
     command: string
     requirements: string
@@ -92,8 +102,7 @@ type Teaser = {
   source?: string
   // Live URL for shipped work; linked from the Work page and the project hero.
   site?: string
-  // Tech stack chips; logos are optional for tools without a brand mark.
-  stack?: { name: string; logo?: string }[]
+  stack?: { name: string; logo: string; logoTone?: 'light' | 'dark' | 'mono' }[]
   // Earlier work is listed on the Work page only, after the featured projects.
   earlier?: true
   // Self-initiated or challenge work that wasn't built: Work page only, labelled as a concept.
@@ -167,6 +176,22 @@ export const projects: Project[] = [
       body: 'A streamer wins a round and the chat explodes. The reaction lasts five seconds, but the line that makes it funny came twenty seconds earlier. Finding both moments in a long recording is the first job. Then an editor has to fit the gameplay and the facecam on a phone screen, time the captions and export the clip. I wanted to make that whole first pass from one terminal window.',
     },
     insight: 'The loudest second tells you where to look. The transcript tells you where to start the story.',
+    architecture: {
+      src: kinetiqArchitecture,
+      width: 2482,
+      height: 3706,
+      alt: 'Kinetiq system architecture showing how the command line connects clip discovery and production to media downloads, AI providers and local setup.',
+      stages: [
+        {
+          title: 'Clip discovery',
+          body: 'Kinetiq listens to the stream first. It uses the transcript, spikes in volume and bursts of chat activity to find moments worth clipping.',
+        },
+        {
+          title: 'Clip production',
+          body: 'Once it has the timestamps, Kinetiq downloads just those video segments, syncs the audio and frames each clip for a vertical screen.',
+        },
+      ],
+    },
     decisions: [
       {
         title: 'Start with whatever the creator has',
@@ -238,14 +263,14 @@ export const projects: Project[] = [
       ],
     },
     stack: [
-      { name: 'Python' },
-      { name: 'Rich' },
-      { name: 'yt-dlp' },
-      { name: 'faster-whisper' },
-      { name: 'NumPy' },
+      { name: 'Python', logo: pythonLogo },
+      { name: 'Rich', logo: richLogo, logoTone: 'light' },
+      { name: 'yt-dlp', logo: ytDlpLogo },
+      { name: 'faster-whisper', logo: whisperLogo },
+      { name: 'NumPy', logo: numpyLogo, logoTone: 'dark' },
       { name: 'OpenCV', logo: opencvLogo },
-      { name: 'FFmpeg' },
-      { name: 'FFprobe' },
+      { name: 'FFmpeg', logo: ffmpegLogo },
+      { name: 'FFprobe', logo: ffmpegLogo },
     ],
     takeaway: {
       line: 'The most useful edit is the one a creator can easily change.',
@@ -313,16 +338,16 @@ export const projects: Project[] = [
     },
     source: 'https://github.com/RaunakBis1/Synchronicity-Ghostview',
     stack: [
-      { name: 'Android Studio', logo: androidStudioLogo },
+      { name: 'Android Studio', logo: androidStudioLogo, logoTone: 'light' },
       { name: 'Firebase', logo: firebaseLogo },
       { name: 'Flask', logo: flaskLogo },
       { name: 'OpenCV', logo: opencvLogo },
       { name: 'Cloudinary', logo: cloudinaryLogo },
-      { name: 'Flask-Ask' },
+      { name: 'Flask-Ask', logo: flaskLogo },
       { name: 'Kotlin', logo: kotlinLogo },
-      { name: 'YOLOv3 Algorithm' },
-      { name: 'Gradle', logo: gradleLogo },
-      { name: 'Kotlin REST API' },
+      { name: 'YOLOv3 Algorithm', logo: yoloLogo, logoTone: 'dark' },
+      { name: 'Gradle', logo: gradleLogo, logoTone: 'dark' },
+      { name: 'Kotlin REST API', logo: kotlinLogo },
       { name: 'Mediapipe', logo: mediapipeLogo },
     ],
     color: '#101830',
@@ -419,21 +444,21 @@ export const projects: Project[] = [
     },
     film: { src: './films/trailer.mp4', poster: './films/gm-poster.png', captions: './films/gm.vtt', duration: '0:21' },
     stack: [
-      { name: 'React', logo: reactLogo },
+      { name: 'React', logo: reactLogo, logoTone: 'light' },
       { name: 'TypeScript', logo: typescriptLogo },
       { name: 'Vite', logo: viteLogo },
       { name: 'React Router', logo: reactRouterLogo },
-      { name: 'TanStack Query', logo: tanstackLogo },
+      { name: 'TanStack Query', logo: tanstackLogo, logoTone: 'light' },
       { name: 'Framer Motion', logo: framerLogo },
-      { name: 'Three.js', logo: threeLogo },
+      { name: 'Three.js', logo: threeLogo, logoTone: 'mono' },
       { name: 'Tailwind CSS', logo: tailwindLogo },
-      { name: 'shadcn/ui', logo: shadcnLogo },
-      { name: 'Radix UI', logo: radixLogo },
+      { name: 'shadcn/ui', logo: shadcnLogo, logoTone: 'mono' },
+      { name: 'Radix UI', logo: radixLogo, logoTone: 'mono' },
       { name: 'React Hook Form', logo: reactHookFormLogo },
-      { name: 'Recharts' },
-      { name: 'Supabase', logo: supabaseLogo },
-      { name: 'Vitest', logo: vitestLogo },
-      { name: 'Vercel', logo: vercelLogo },
+      { name: 'Recharts', logo: rechartsLogo },
+      { name: 'Supabase', logo: supabaseLogo, logoTone: 'light' },
+      { name: 'Vitest', logo: vitestLogo, logoTone: 'light' },
+      { name: 'Vercel', logo: vercelLogo, logoTone: 'mono' },
     ],
     color: '#f3f3ef',
     ink: '#141416',

@@ -7,6 +7,7 @@ import { ThemeContext, useThemeState } from '@/lib/theme'
 import { projectNames } from '@/lib/content'
 import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
+import { PaperGrain } from '@/components/paper-grain'
 import { Curtain, type CurtainHandle } from '@/components/curtain'
 import { CursorLabel } from '@/components/cursor-label'
 import { SmoothCursor } from '@/components/ui/smooth-cursor'
@@ -214,6 +215,7 @@ export function App() {
   return (
     <ThemeContext.Provider value={theme}>
       <NavigationContext.Provider value={navigation}>
+        <PaperGrain />
         <a
           href="#main"
           onClick={(event) => { event.preventDefault(); main.current?.focus() }}
@@ -225,7 +227,7 @@ export function App() {
         <main id="main" ref={main} tabIndex={-1} key={routeKey(route)} className="outline-none">
           <Page route={route} />
         </main>
-        {/* The "Have an interesting idea?" footer belongs to Home and About; Work and the
+        {/* The contact footer belongs to Home and About. Work and the
             case studies end with their own content. */}
         {(route.page === 'home' || route.page === 'about') && <SiteFooter />}
         <Curtain ref={curtain} />

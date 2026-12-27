@@ -1,0 +1,78 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Visitors can only add a pending message. The private mailer uses the
+    // project owner's IAM credentials to read and mark processed messages.
+    function validId(id) {
+      return id is string && id.matches('[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}');
+    }
+
+    function line(value, limit) {
+      return value is string && value.size() <= limit
+        && value.matches('[^\\r\\n]*\\S[^\\r\\n]*');
+    }
+
+    function validMessage(data) {
+      return data.keys().hasAll(['name', 'email', 'subject', 'message', 'createdAt', 'status'])
+        && data.keys().hasOnly(['name', 'subject', 'message', 'phone', 'email', 'linkedin', 'createdAt', 'status'])
+        && data.status == 'pending' && data.createdAt == request.time
+        && line(data.name, 90) && line(data.subject, 160)
+        && data.message is string && data.message.size() <= 4000 && data.message.matches('(?s).*\\S.*')
+        && line(data.email, 254) && data.email.matches('[^\\s@,;<>]+@[^\\s@,;<>]+\\.[^\\s@,;<>]+')
+        && (!('phone' in data) || (data.phone is string && data.phone.matches('[+]?[0-9][0-9 .()\\-]{5,28}[0-9]')))
+        && (!('linkedin' in data) || (data.linkedin is string && data.linkedin.matches('https://www[.]linkedin[.]com/in/[a-zA-Z0-9_\\-]{1,150}/')));
+    }
+
+    // One write per five seconds for this low-volume portfolio. Neither
+    // document can be committed without its matching atomic write.
+    function paired(id) {
+      let guard = getAfter(/databases/$(database)/documents/contactLimits/latest).data;
+      return guard.at == request.time && guard.id == id;
+    }
+
+    match /portfolioInbox/{id} {
+      allow create: if validId(id) && validMessage(request.resource.data) && paired(id);
+    }
+
+    function validGuard(data) {
+      return data.keys().hasOnly(['id', 'at']) && validId(data.id) && data.at == request.time
+        && getAfter(/databases/$(database)/documents/portfolioInbox/$(data.id)).data.createdAt == request.time;
+    }
+
+    match /contactLimits/latest {
+      allow create: if validGuard(request.resource.data);
+      allow update: if request.time >= resource.data.at + duration.value(5, 's')
+        && validGuard(request.resource.data);
+    }
+
+    // A heart updates the public total, a private link, and one browser's
+    // cooldown in the same commit. The total never contains a visitor ID.
+    function validLoveTotal() {
+      let data = request.resource.data;
+      return data.keys().hasOnly(['count', 'at']) && data.count is int
+        && data.at == request.time
+        && getAfter(/databases/$(database)/documents/loveLimits/latest).data.at == request.time;
+    }
+
+    match /portfolioStats/love {
+      allow get: if true;
+      allow create: if request.resource.data.count == 1 && validLoveTotal();
+      allow update: if request.resource.data.count == resource.data.count + 1 && validLoveTotal();
+    }
+
+    match /loveLimits/latest {
+      allow create, update: if request.resource.data.keys().hasOnly(['id', 'at'])
+        && validId(request.resource.data.id) && request.resource.data.at == request.time
+        && getAfter(/databases/$(database)/documents/portfolioStats/love).data.at == request.time
+        && getAfter(/databases/$(database)/documents/loveCooldowns/$(request.resource.data.id)).data.at == request.time;
+    }
+
+    match /loveCooldowns/{id} {
+      allow create, update: if validId(id) && request.resource.data.keys().hasOnly(['at'])
+        && request.resource.data.at == request.time
+        && (resource == null || request.time >= resource.data.at + duration.value(12, 'h'))
+        && getAfter(/databases/$(database)/documents/loveLimits/latest).data.id == id
+        && getAfter(/databases/$(database)/documents/loveLimits/latest).data.at == request.time;
+    }
+  }
+}

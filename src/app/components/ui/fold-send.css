@@ -1,0 +1,104 @@
+.fold-send {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--background);
+  outline-offset: 3px;
+  appearance: none;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  user-select: none;
+  touch-action: manipulation;
+  isolation: isolate;
+  cursor: pointer;
+}
+.fold-send:focus-visible {
+  outline: 2px solid var(--ring);
+}
+.fold-send__surface {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--foreground);
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fold-send__surface {
+    transition: width 320ms cubic-bezier(.22, 1, .36, 1);
+  }
+  .fold-send:is([data-state='shrink'], [data-state='waiting']) .fold-send__surface {
+    width: min(100%, 11.75rem);
+  }
+  .fold-send:is([data-state='fold'], [data-state='fly']) .fold-send__surface {
+    width: 48px;
+    transition-delay: 70ms;
+  }
+}
+.fold-send__row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  max-width: 100%;
+  pointer-events: none;
+}
+.fold-send__tile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  perspective: 160px;
+}
+.fold-send__plane {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transform-style: preserve-3d;
+}
+.fold-send__paper {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.fold-send__trail {
+  color: var(--primary);
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.fold-send__label {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+}
+.fold-send__text {
+  display: block;
+  width: max-content;
+  padding-left: 9px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.4;
+}
+
+/* Keep the plane legible as it crosses from the button to the paper. */
+.fold-send[data-state='fly'] .fold-send__plane {
+  color: var(--primary);
+  transition: color 120ms linear 260ms;
+}

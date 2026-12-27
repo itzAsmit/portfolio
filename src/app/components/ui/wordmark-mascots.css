@@ -1,0 +1,136 @@
+.crew-button {
+  cursor: pointer;
+  outline: none;
+}
+
+.crew-button:focus-visible > rect {
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-dasharray: 5 4;
+}
+
+.crew-speech {
+  position: fixed;
+  inset: 0 auto auto 0;
+  z-index: 49;
+  pointer-events: none;
+  width: max-content;
+  max-width: calc(100vw - 24px);
+  color: var(--foreground);
+  font-size: clamp(.8125rem, 1.1vw, .9375rem);
+  line-height: 1.25;
+  font-weight: 700;
+}
+
+.crew-speech span {
+  display: block;
+  position: relative;
+  padding: 8px 14px;
+  background: var(--background);
+  border: 2px solid;
+  border-radius: 16px;
+  box-shadow: 3px 3px 0 currentColor;
+  transform-origin: var(--tip) bottom;
+  transform: rotate(-2deg);
+}
+
+.crew-speech span::after {
+  content: '';
+  position: absolute;
+  bottom: -7px;
+  left: clamp(14px, var(--tip), 100% - 14px);
+  width: 12px;
+  height: 12px;
+  background: inherit;
+  border-right: 2px solid;
+  border-bottom: 2px solid;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.crew-speech.is-below span {
+  transform-origin: var(--tip) top;
+  transform: rotate(2deg);
+}
+
+.crew-speech.is-below span::after {
+  top: -7px;
+  bottom: auto;
+  transform: translateX(-50%) rotate(225deg);
+}
+
+/* The mobile marker is stretched vertically. Keep the crew round. */
+@media (width < 40rem) {
+  .crew-size {
+    transform: scale(1.1, .65);
+    stroke-width: 3;
+  }
+
+  /* Extend the tap targets without enlarging the drawings. */
+  .crew-button > rect {
+    stroke: transparent;
+    stroke-width: 12px;
+    vector-effect: non-scaling-stroke;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .crew-speech span {
+    animation: crew-pop .32s cubic-bezier(.3, 1.6, .5, 1);
+  }
+
+  .crew-blink [data-pupil] {
+    transition: transform 130ms ease-out;
+  }
+
+  .crew-blink {
+    animation: crew-blink var(--blink-period) infinite;
+  }
+
+  .crew-bird {
+    animation: crew-peck 5.5s ease-in-out infinite;
+  }
+
+  .crew-mushroom {
+    animation: crew-sway 4s ease-in-out infinite;
+  }
+
+  .crew-tail {
+    transform-box: fill-box;
+    transform-origin: left bottom;
+    animation: crew-tail 2.8s ease-in-out infinite;
+  }
+
+  .crew-ghost {
+    transform-origin: 0 -26px;
+    animation: crew-peek 3.2s ease-in-out infinite;
+  }
+}
+
+@keyframes crew-pop {
+  from { opacity: 0; scale: .6; }
+  to { opacity: 1; scale: 1; }
+}
+
+@keyframes crew-blink {
+  0%, 55%, 59%, 100% { transform: scaleY(1); }
+  57% { transform: scaleY(.1); }
+}
+
+@keyframes crew-peck {
+  0%, 62%, 70%, 78%, 100% { transform: rotate(0); }
+  66% { transform: rotate(14deg); }
+  74% { transform: rotate(12deg); }
+}
+
+@keyframes crew-sway {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2.5deg); }
+}
+
+@keyframes crew-tail {
+  50% { transform: rotate(-12deg); }
+}
+
+@keyframes crew-peek {
+  50% { transform: scaleY(1.09); }
+}

@@ -1,0 +1,111 @@
+.about-hero {
+  --gutter: max(1.25rem, 5.9vw, (100vw - 96rem) / 2);
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: 55% 45%;
+  align-items: center;
+  align-content: center;
+  padding: calc(var(--header-height) + 3rem) var(--gutter) 3rem;
+}
+
+.about-copy h1 {
+  margin-block: 1.125rem;
+  font-size: min(4.8vw, 5.15rem);
+  line-height: 1.12;
+  font-weight: 700;
+  letter-spacing: -.035em;
+}
+
+.about-marker {
+  position: absolute;
+  inset: .23em -.1em .24em -.12em;
+  z-index: -1;
+  background: #ffae2199;
+  clip-path: polygon(4% 8%, 30% 5%, 75% 3%, 100% 6%, 97% 93%, 54% 96%, 1% 92%);
+  transform-origin: left;
+}
+
+.about-copy h1 ~ p {
+  max-width: min(49ch, 94%);
+  color: var(--muted-foreground);
+  font-size: clamp(1rem, 1.28vw, 1.25rem);
+  line-height: 1.85;
+  margin-top: .85em;
+}
+
+.about-drawing {
+  position: relative;
+  width: min(100%, 72svh);
+  justify-self: center;
+  mix-blend-mode: multiply;
+}
+
+.about-portrait {
+  mask-image: linear-gradient(black 84%, transparent 100%);
+}
+
+.about-guides {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  color: #503927;
+  opacity: .8;
+  pointer-events: none;
+}
+
+[data-theme="dark"] .about-guides {
+  color: #c7ae90;
+  opacity: .62;
+}
+
+.about-postmark {
+  position: absolute;
+  width: 45%;
+  bottom: -4%;
+  right: -9%;
+  color: #b71e13;
+  transform: rotate(-12deg);
+  transform-origin: 33% 50%;
+}
+
+[data-theme="dark"] .about-drawing {
+  mix-blend-mode: normal;
+}
+
+[data-theme="dark"] .about-portrait {
+  /* Tone the still and moving sketch together, including the handoff. */
+  filter: sepia(.24) brightness(.83) contrast(.94);
+}
+
+[data-theme="dark"] .about-postmark {
+  color: #dd7964;
+}
+
+[data-theme="dark"] .about-marker {
+  background: #a663326e;
+}
+
+@media (max-width: 52rem) {
+  .about-hero {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    padding-block: calc(var(--header-height) + 2.5rem) 2.5rem;
+  }
+
+  .about-copy h1 {
+    font-size: min(8.9vw, 3.6rem);
+  }
+
+  .about-copy h1 ~ p {
+    max-width: 52ch;
+    line-height: 1.6;
+  }
+
+  .about-drawing {
+    width: min(85%, 23rem);
+  }
+}

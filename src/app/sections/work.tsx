@@ -146,9 +146,9 @@ export function SelectedWork() {
           const { x, y } = offsetWithin(dot, veil)
           const cx = x + dot.offsetWidth / 2
           const cy = y + dot.offsetHeight / 2
-          radius = Math.hypot(Math.max(cx, veil.offsetWidth - cx), Math.max(cy, veil.offsetHeight - cy)) + 4
-          veil.style.setProperty('--iris-x', `${cx}px`)
-          veil.style.setProperty('--iris-y', `${cy}px`)
+          radius = Math.hypot(Math.max(cx, chapters[0].offsetWidth - cx), Math.max(cy, chapters[0].offsetHeight - cy)) + 4
+          section.style.setProperty('--iris-x', `${cx}px`)
+          section.style.setProperty('--iris-y', `${cy}px`)
         }
         measure()
         gsap.timeline({
@@ -161,7 +161,7 @@ export function SelectedWork() {
             onRefreshInit: measure,
           },
         })
-          .fromTo(veil, { '--iris-r': '0px' }, { '--iris-r': () => `${radius}px`, ease: 'power2.in', duration: 1 }, 0)
+          .fromTo(section, { '--iris-r': '0px' }, { '--iris-r': () => `${radius}px`, ease: 'power2.in', duration: 1 }, 0)
           .to(q('.work-veil-content'), { scale: 1.16, ease: 'power1.in', duration: 1 }, 0)
           .set(veil, { autoAlpha: 0 }, 1)
 
@@ -172,8 +172,8 @@ export function SelectedWork() {
         cleanups.push(registerAnchor(`project-${featuredProjects[0].id}`, () => stackTop() + window.innerHeight))
         cleanups.push(() => {
           delete section.dataset.cinematic
-          veil.style.removeProperty('--iris-x')
-          veil.style.removeProperty('--iris-y')
+          section.style.removeProperty('--iris-x')
+          section.style.removeProperty('--iris-y')
         })
       }
 
@@ -215,12 +215,12 @@ export function SelectedWork() {
   return (
     <section ref={root} id="selected-work" aria-labelledby="selected-work-title" className="work-sequence relative">
       <div className="chapter-stack relative flow-root">
-        <div className="work-veil bg-background">
+        <div className="work-veil">
           <div className="work-veil-content flex min-h-[80svh] flex-col items-center justify-center px-5 text-center md:min-h-[100svh]">
-            <h2 id="selected-work-title" className="display-wide text-[clamp(3.75rem,15.5vw,17rem)] leading-[0.82]">
-              Selected
+            <h2 id="selected-work-title" className="display-wide text-[clamp(3.75rem,15.5vw,17rem)] leading-[0.82] [word-spacing:0.14em]">
+              From my
               <br />
-              work<span aria-hidden="true" className="work-dot ml-[0.04em] inline-block size-[0.16em] rounded-full align-baseline" style={{ backgroundColor: featuredProjects[0].color }} />
+              desk<span aria-hidden="true" className="work-dot ml-[0.04em] inline-block size-[0.16em] rounded-full align-baseline" style={{ backgroundColor: featuredProjects[0].color }} />
             </h2>
             <p className="mt-8 max-w-md text-lg text-muted-foreground">Building for the curious. Experimenting with what's next.</p>
           </div>

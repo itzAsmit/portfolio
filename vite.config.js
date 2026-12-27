@@ -34,11 +34,10 @@ function preloadCritical() {
           if (!file) throw new Error(`No build asset matches ${pattern}; update preloadCritical in vite.config.js.`)
           return `./${file}`
         }
-        // The two photograph layers, then the wall mask that the star trails and the veil are cut to.
+        // The home photo also supplies its wall mask.
         const hero = JSON.stringify([
-          ['image', asset(/asmit-bench-scene-[\w-]+\.webp$/)],
-          ['image', asset(/asmit-bench-subject-[\w-]+\.webp$/)],
-          ['image', asset(/asmit-bench-wall-[\w-]+\.png$/)],
+          ['image', asset(/asmit-user-[\w-]+\.jpg$/)],
+          ['image', asset(/asmit-cutout-[\w-]+\.png$/)],
         ])
         return [
           { tag: 'link', attrs: { rel: 'preload', href: asset(/mona-sans-latin-wdth-normal-[\w-]+\.woff2$/), as: 'font', type: 'font/woff2', crossorigin: true }, injectTo: 'head' },

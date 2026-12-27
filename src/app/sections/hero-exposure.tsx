@@ -102,7 +102,7 @@ export function FocusPoint() {
               className="focus-point absolute aspect-square w-[5.4%] -translate-x-1/2 -translate-y-1/2 opacity-0"
               style={{ left: '53.5%', top: '37%' }}
             >
-              <svg viewBox="0 0 40 40" className="block size-full overflow-visible text-[#f4f4f1]" fill="none" stroke="currentColor" strokeWidth="1.5">
+              <svg viewBox="0 0 40 40" className="block size-full overflow-visible text-cover-ink" fill="none" stroke="currentColor" strokeWidth="1.5">
                 <path vectorEffect="non-scaling-stroke" d="M0 11V0h11M29 0h11v11M40 29v11H29M11 40H0V29" />
               </svg>
             </span>
@@ -118,13 +118,13 @@ export function FocusPoint() {
 export function Viewfinder() {
   const corners = ['left-0 top-0 border-l-[1.5px] border-t-[1.5px]', 'right-0 top-0 border-r-[1.5px] border-t-[1.5px]', 'bottom-0 left-0 border-b-[1.5px] border-l-[1.5px]', 'bottom-0 right-0 border-b-[1.5px] border-r-[1.5px]']
   return (
-    <div aria-hidden="true" className="viewfinder pointer-events-none absolute inset-0 z-30 hidden text-[#f4f4f1]">
-      <div className="viewfinder-frame absolute inset-[7%] border border-[#f4f4f1]/10">
+    <div aria-hidden="true" className="viewfinder pointer-events-none absolute inset-0 z-30 hidden text-cover-ink">
+      <div className="viewfinder-frame absolute inset-[7%] border border-cover-ink/10">
         <div className="absolute -inset-2.5">
-          {corners.map((corner) => <span key={corner} className={cn('absolute size-6 border-[#f4f4f1]/80', corner)} />)}
+          {corners.map((corner) => <span key={corner} className={cn('absolute size-6 border-cover-ink/80', corner)} />)}
         </div>
       </div>
-      <div className="viewfinder-info absolute inset-x-[7%] bottom-[3.5%] flex translate-y-1/2 items-center justify-between text-[11px] font-semibold uppercase leading-none tracking-[0.18em] text-[#f4f4f1]/80 md:text-[12px]">
+      <div className="viewfinder-info absolute inset-x-[7%] bottom-[3.5%] flex translate-y-1/2 items-center justify-between text-[11px] font-semibold uppercase leading-none tracking-[0.18em] text-cover-ink/80 md:text-[12px]">
         <span className="flex gap-4 md:gap-7">
           <span>Bulb</span>
           <span>f/2.8</span>

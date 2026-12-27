@@ -3,25 +3,44 @@
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 @custom-variant header-clear (&:where([data-header-tone="clear"] *));
 
+@font-face {
+  font-family: "Courier Prime";
+  src: url("../assets/courier-prime-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+/*! Country flags from https://github.com/twitter/twemoji by Twitter and contributors, CC BY 4.0, https://creativecommons.org/licenses/by/4.0/ */
+@font-face {
+  font-family: "Twemoji Country Flags";
+  src: url("country-flag-emoji-polyfill/dist/TwemojiCountryFlags.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+1F1E6-1F1FF;
+}
+
 :root {
-  --background: #eef0f2;
-  --foreground: #111315;
-  --card: #f6f7f8;
-  --card-foreground: #111315;
-  --popover: #f6f7f8;
-  --popover-foreground: #111315;
-  --primary: #b3244a;
-  --primary-foreground: #fff5f7;
-  --secondary: #e3e6e9;
-  --secondary-foreground: #111315;
-  --muted: #e3e6e9;
-  --muted-foreground: #565a60;
-  --accent: #e3e6e9;
-  --accent-foreground: #111315;
+  --background: #f1ebe1;
+  --foreground: #1f1b16;
+  --cover-ink: #f4f4f1;
+  --card: #faf6ee;
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary: #764329;
+  --grain-opacity: .105;
+  --paper-glow: 12%;
+  --primary-foreground: #fff8ed;
+  --secondary: #e4cdb2;
+  --secondary-foreground: #50301f;
+  --muted: #e6dccd;
+  --muted-foreground: #5f554a;
+  --accent: var(--secondary);
+  --accent-foreground: var(--foreground);
   --destructive: #b42318;
-  --border: rgb(17 19 21 / 0.12);
-  --input: rgb(17 19 21 / 0.2);
-  --ring: #b3244a;
+  --border: rgb(80 48 31 / 0.15);
+  --input: rgb(80 48 31 / 0.25);
+  --ring: var(--primary);
+  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.36 0 0 0 0 0.29 0 0 0 0 0.2 0 0 0 0.16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
   --radius: 1.25rem;
   --header-height: 4.5rem;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -29,30 +48,35 @@
 }
 
 [data-theme="dark"] {
-  --background: #141414;
-  --foreground: #eeeeec;
-  --card: #1b1b1b;
-  --card-foreground: #eeeeec;
-  --popover: #1b1b1b;
-  --popover-foreground: #eeeeec;
-  --primary: #f0587a;
-  --primary-foreground: #1b0910;
-  --secondary: #232323;
-  --secondary-foreground: #eeeeec;
-  --muted: #232323;
-  --muted-foreground: #a1a3a6;
-  --accent: #232323;
-  --accent-foreground: #eeeeec;
+  --background: #1b1918;
+  --foreground: #e2d9ca;
+  --cover-ink: #eee4d4;
+  --card: #252220;
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --coffee: #d6a278;
+  --primary: var(--coffee);
+  --grain-opacity: .035;
+  --paper-glow: 5%;
+  --primary-foreground: #21160e;
+  --secondary: #322d29;
+  --secondary-foreground: var(--foreground);
+  --muted: var(--secondary);
+  --muted-foreground: #b9ad9f;
+  --accent: var(--secondary);
+  --accent-foreground: var(--foreground);
   --destructive: #f97066;
-  --border: rgb(238 238 236 / 0.12);
-  --input: rgb(238 238 236 / 0.2);
-  --ring: #f0587a;
+  --border: rgb(232 216 194 / 0.15);
+  --input: rgb(232 216 194 / 0.28);
+  --ring: var(--primary);
   color-scheme: dark;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-cover-ink: var(--cover-ink);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
   --color-popover: var(--popover);
@@ -74,6 +98,7 @@
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 8px);
   --font-sans: "Mona Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-nav: "Courier Prime", "Courier New", monospace;
   --font-hand: "Caveat Variable", "Segoe Print", "Bradley Hand", cursive;
   --ease-expo: var(--ease-out-expo);
 }
@@ -148,6 +173,108 @@
   }
 }
 
+.paper-surface {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: radial-gradient(circle at 98% 10%, color-mix(in srgb, var(--primary) var(--paper-glow), transparent), transparent 47%);
+}
+
+.paper-surface > div {
+  position: absolute;
+  inset: 0;
+  background-color: var(--primary);
+  opacity: var(--grain-opacity);
+  mask-image: url("../assets/paper-fibres.svg");
+}
+
+/* Tint the backing only, keeping the artwork and type fully opaque. */
+.paper-panel {
+  --panel-tint: var(--primary);
+  --panel-highlight: rgb(255 255 255 / .36);
+  --panel-strength: 8%;
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  background:
+    var(--panel-pattern, none) center / 20px 20px,
+    linear-gradient(120deg, var(--panel-highlight), transparent 95%),
+    color-mix(in srgb, var(--panel-tint) var(--panel-strength), transparent);
+}
+
+.dotted-panel {
+  --panel-dot: color-mix(in srgb, var(--primary) 22%, transparent);
+  --panel-pattern: radial-gradient(circle, var(--panel-dot) .9px, transparent 1.35px);
+}
+
+[data-theme="dark"] .paper-panel {
+  --panel-highlight: rgb(255 255 255 / .045);
+  --panel-strength: 5%;
+}
+
+.paper-panel.dotted-panel {
+  --panel-tint: var(--card);
+  --panel-strength: 45%;
+}
+
+[data-theme="dark"] .dotted-panel {
+  --panel-highlight: rgb(255 255 255 / .02);
+  --panel-dot: color-mix(in srgb, var(--foreground) 11%, transparent);
+}
+
+[data-theme="light"] .dotted-panel {
+  --panel-dot: color-mix(in srgb, var(--primary) 13%, transparent);
+}
+
+[data-theme="light"] .jobs.paper-panel {
+  --muted-foreground: #504335;
+  --border: rgb(80 48 31 / .22);
+}
+
+[data-theme="light"] .work-row.paper-panel {
+  --panel-strength: 8%;
+  --panel-highlight: transparent;
+  backdrop-filter: blur(4px);
+}
+
+[data-theme="dark"] .work-row.paper-panel {
+  --panel-tint: var(--coffee);
+  --panel-strength: 7%;
+}
+
+.paper-panel .text-muted-foreground {
+  color: color-mix(in srgb, var(--muted-foreground) 78%, var(--foreground));
+}
+
+/* Soften the moving grain behind the wheel without blurring its posters. */
+#designs .paper-panel {
+  background: transparent;
+  border-color: rgb(255 255 255 / .62);
+  box-shadow: 0 10px 32px rgb(80 48 31 / .07), inset 0 1px rgb(255 255 255 / .35);
+}
+
+#designs .paper-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -11; /* Behind the wheel's ring title at -10. */
+  pointer-events: none;
+  background: linear-gradient(125deg, rgb(255 251 242 / .54), rgb(255 249 237 / .23));
+  backdrop-filter: blur(6px);
+  opacity: .7;
+}
+
+[data-theme="dark"] #designs .paper-panel {
+  border-color: rgb(255 255 255 / .08);
+  box-shadow: 0 10px 32px rgb(0 0 0 / .1);
+}
+
+[data-theme="dark"] #designs .paper-panel::before {
+  opacity: .05;
+  background: linear-gradient(125deg, rgb(255 255 255 / .55), rgb(255 255 255 / .2));
+}
+
 /* Header nav links: an underline slides in from the left only while hovered or focused. */
 .nav-underline {
   position: relative;
@@ -175,21 +302,99 @@
   width: 100%;
 }
 
-/* Contact footer: sweeping underline for the mailto link. */
-.email-sweep {
-  background-image: linear-gradient(currentColor, currentColor);
-  background-position: 0 100%;
-  background-repeat: no-repeat;
-  background-size: 0% 2px;
-  transition: background-size 0.45s var(--ease-out-expo);
+.contact-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  padding: calc(var(--header-height) + 1.25rem) clamp(1.25rem, 3.2vw, 2.5rem) 0;
+  overflow: clip;
 }
 
-.email-sweep:hover,
-.email-sweep:focus-visible {
-  background-size: 100% 2px;
+.contact-layout {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(2rem, 6vw, 7rem);
+  width: min(100%, 87.5rem);
+  margin: 0 auto 1.25rem;
 }
 
-/* Editorial kicker: hairline rules fade out on both sides of the line. */
+.contact-animated {
+  height: 185svh;
+}
+
+.contact-animated .contact-stage {
+  position: sticky;
+  top: 0;
+}
+
+.contact-intro,
+.contact-links {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  text-align: center;
+}
+
+.contact-lettering {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  width: min(100%, 98svh);
+}
+
+.contact-links {
+  width: 100%;
+  container-type: inline-size;
+}
+
+.social-list {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 100%;
+  column-gap: 0.625rem;
+  row-gap: 0.3125rem;
+}
+
+.social-list > li {
+  display: flex;
+}
+
+/* A zero-height break keeps the smaller second row centred at every width. */
+.social-list::after {
+  content: '';
+  order: 1;
+  flex-basis: 100%;
+}
+
+.social-lower {
+  order: 2;
+}
+
+.social-email-label {
+  display: none;
+}
+
+@container (max-width: 33rem) {
+  .social-list .social-pill {
+    padding-inline: 0.75rem;
+  }
+
+  .social-address {
+    display: none;
+  }
+
+  .social-email-label {
+    display: inline;
+  }
+}
+
 .kicker {
   display: inline-flex;
   align-items: center;
@@ -199,11 +404,13 @@
   letter-spacing: 0.42em;
   text-transform: uppercase;
   color: var(--muted-foreground);
+  padding-block: 0.375rem;
+  transition: color 180ms ease;
 }
 
-/* Swallow the trailing letter-space so the right rule sits optically even. */
-.kicker > span:nth-child(2) {
-  margin-right: -0.42em;
+.kicker:hover,
+.kicker:focus-visible {
+  color: var(--primary);
 }
 
 .kicker-rule {
@@ -216,6 +423,326 @@
   transform: scaleX(-1);
 }
 
+#contact-inquiry {
+  scroll-margin-top: calc(var(--header-height) + 1.25rem);
+}
+
+.contact-card {
+  --field-gap: clamp(1.125rem, 2.8svh, 1.875rem);
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--field-gap) * 1.4);
+  max-width: 36rem;
+  margin-inline: auto;
+}
+
+.contact-card h3 {
+  font-size: clamp(1.875rem, 3.1vw, 2.875rem);
+  line-height: 1.05;
+}
+
+.contact-card h3 span {
+  color: var(--muted-foreground);
+}
+
+.contact-fields {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--field-gap) clamp(1rem, 2vw, 1.75rem);
+}
+
+.contact-fields > :is(label, .contact-email) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.25rem;
+  border-bottom: 1px solid var(--input);
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.contact-fields > :focus-within {
+  border-color: var(--primary);
+  box-shadow: 0 1px var(--primary);
+}
+
+.contact-fields label {
+  font-size: 0.6875rem;
+  font-weight: 680;
+  letter-spacing: 0.065em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.contact-fields small {
+  font-size: inherit;
+  font-weight: 450;
+  letter-spacing: 0;
+  text-transform: lowercase;
+  color: var(--muted-foreground);
+}
+
+.contact-email {
+  position: relative;
+}
+
+.email-suggestions {
+  position: absolute;
+  transform-origin: top right;
+  top: 0.375rem;
+  right: 0;
+  width: max(100%, min(16rem, 100cqi));
+  max-height: min(14rem, 36svh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 0.25rem;
+  border: 1px solid var(--border);
+  border-radius: 0.875rem;
+  background: var(--popover);
+  color: var(--popover-foreground);
+  box-shadow: 0 0.75rem 2rem rgb(0 0 0 / 0.14);
+}
+
+.email-suggestions li {
+  padding: 0.625rem 0.75rem;
+  border-radius: 0.625rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.email-suggestions li:is(:hover, [aria-selected="true"]) {
+  background: color-mix(in srgb, var(--primary) 12%, transparent);
+}
+
+.contact-notice {
+  position: fixed;
+  z-index: 80;
+  inset-inline: 0;
+  bottom: calc(1.25rem + env(safe-area-inset-bottom));
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.contact-notice__pill {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.25rem 0.375rem 0.25rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--popover);
+  color: var(--popover-foreground);
+  box-shadow: 0 8px 30px rgb(0 0 0 / 0.16);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  pointer-events: auto;
+}
+
+.contact-notice__pill button {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  color: var(--muted-foreground);
+  cursor: pointer;
+}
+
+.contact-notice__pill button:hover {
+  background: var(--accent);
+}
+
+.contact-line,
+.contact-fields :is(input, textarea) {
+  min-width: 0;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+  text-transform: none;
+  letter-spacing: -0.015em;
+}
+
+.contact-line {
+  display: flex;
+  align-items: center;
+}
+
+.contact-prefix,
+.contact-dial {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  white-space: nowrap;
+}
+
+.contact-dial {
+  gap: 0.4em;
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+}
+
+.contact-flag {
+  font-family: "Twemoji Country Flags", "Apple Color Emoji", "Noto Color Emoji", sans-serif;
+  font-size: 1em;
+  line-height: 1;
+}
+
+.contact-prefix {
+  margin-right: 0.15em;
+  color: var(--primary);
+  user-select: none;
+}
+
+[data-theme="dark"] .contact-prefix {
+  color: #efb49a;
+}
+
+@container (max-width: 28rem) {
+  .contact-prefix {
+    font-size: 0.875rem;
+  }
+}
+
+.contact-fields :is(input, textarea) {
+  width: 100%;
+  min-height: 2.75rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 0.625rem 0;
+  color: var(--foreground);
+  caret-color: var(--primary);
+  outline: none;
+}
+
+/* Keep the paper texture visible through the browser's autofill highlight. */
+@media (forced-colors: none) {
+  .contact-fields input:is([name="name"], [name="email"]):is(:autofill, :-webkit-autofill) {
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: var(--foreground);
+  }
+}
+
+.contact-fields ::placeholder {
+  color: color-mix(in srgb, var(--muted-foreground) 88%, transparent);
+}
+
+.contact-fields textarea {
+  field-sizing: content;
+  min-height: clamp(5rem, 13svh, 9rem);
+  max-height: clamp(5.5rem, 24svh - 3rem, 12rem);
+  resize: none;
+  overscroll-behavior: contain;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.contact-fields textarea::-webkit-scrollbar {
+  display: none;
+}
+
+/* A soft edge shows the direction of any text outside the field. */
+.contact-fields textarea[data-more-above] {
+  --fade-top: 0.875rem;
+}
+
+.contact-fields textarea[data-more-below] {
+  --fade-bottom: 0.875rem;
+}
+
+.contact-fields textarea:is([data-more-above], [data-more-below]) {
+  mask-image: linear-gradient(transparent, black var(--fade-top, 0px),
+    black calc(100% - var(--fade-bottom, 0px)), transparent);
+}
+
+@media (min-width: 900px) and (max-height: 750px) {
+  .contact-stage {
+    padding-top: calc(var(--header-height) + 0.625rem);
+  }
+
+  .contact-layout {
+    margin-bottom: 0.625rem;
+  }
+
+  .contact-card {
+    --field-gap: clamp(0.75rem, 5svh - 1.125rem, 1.25rem);
+  }
+
+  .contact-card h3 {
+    font-size: clamp(1.75rem, 5svh, 2.125rem);
+  }
+
+  .contact-fields :is(input, textarea) {
+    min-height: 2.5rem;
+    padding-block: 0.5rem;
+  }
+
+  .contact-fields textarea {
+    min-height: clamp(4rem, 20svh - 3.5rem, 6rem);
+    max-height: clamp(5.5rem, 30svh - 6rem, 8.25rem);
+  }
+}
+
+@media (max-width: 899px) {
+  .contact-layout {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 38rem;
+    gap: 0;
+    margin-bottom: 3rem;
+  }
+
+  /* Keep all five targets in reach on a narrow screen. */
+  .social-list .social-pill span {
+    display: none;
+  }
+
+  .social-list .social-pill {
+    width: 2.75rem;
+    height: 2.75rem;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .social-pill svg {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+
+  .contact-intro {
+    justify-content: center;
+    min-height: calc(100svh - var(--header-height) - 1.25rem);
+    padding-block: 2.5rem;
+  }
+
+  .contact-fields textarea {
+    max-height: clamp(9rem, 34svh, 16rem);
+  }
+}
+
+@media (max-width: 540px) {
+  .contact-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contact-card {
+    --field-gap: 1rem;
+  }
+
+  .contact-card h3 {
+    font-size: clamp(1.5rem, 7vw, 2rem);
+  }
+}
+
+/* One grain across the controls, including the moving fill of the resume button. */
+[data-theme="light"] :is(.accent-surface, .accent-surface .hb-fill, .accent-surface .hb-crest, .bg-primary) {
+  background-image: var(--paper-grain), linear-gradient(135deg, rgb(255 234 198 / 0.14), rgb(75 31 9 / 0.09));
+}
+
 /* Glass pills for the social handles. */
 .social-pill {
   display: flex;
@@ -223,7 +750,8 @@
   gap: 0.5rem;
   border-radius: 9999px;
   border: 1px solid var(--border);
-  background: rgb(255 255 255 / 0.55);
+  background: var(--paper-grain), rgb(249 238 222 / 0.85);
+  color: var(--secondary-foreground);
   padding: 0.5rem 1.05rem;
   font-size: 13px;
   font-weight: 500;
@@ -329,6 +857,21 @@
 
 .cover-copy {
   padding-bottom: calc(26vw + 3.5rem);
+}
+
+.hero-lead {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Keep the lower copy readable where the subject crosses the text. */
+.hero-lead::before {
+  content: "";
+  position: absolute;
+  inset: -8rem -11rem;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse closest-side, rgb(6 10 8 / 0.52) 35%, transparent);
 }
 
 @media (min-width: 768px) and (min-aspect-ratio: 4/5) {
@@ -472,7 +1015,7 @@
     inset: calc(var(--header-height) + 1.5rem) 2rem auto;
     overflow: hidden;
     border-radius: 8px;
-    border: 10px solid #f4f4f1;
+    border: 10px solid var(--cover-ink);
   }
 
   /* Arch: the strip with a full arch cut into its top, gallery-wall style. */
@@ -595,10 +1138,18 @@
 }
 
 /* Work: the period in "Selected work." opens like an aperture onto the first project. */
-.work-veil {
+.work-sequence {
   --iris-x: 50%;
   --iris-y: 50%;
   --iris-r: 0px;
+}
+
+/* The chapter and title share an aperture, leaving the page grain continuous. */
+.work-sequence[data-cinematic="true"] .chapter[data-index="0"] {
+  position: sticky;
+  top: 0;
+  margin-bottom: 100svh;
+  clip-path: circle(var(--iris-r) at var(--iris-x) var(--iris-y));
 }
 
 .work-sequence[data-cinematic="true"] .work-veil {
@@ -625,16 +1176,11 @@
   }
 }
 
-/* Colleague quotes: cards pinned to a dotted board, key phrases marked in rose. */
-.words-board {
-  background-image: radial-gradient(color-mix(in oklab, var(--foreground) 16%, transparent) 1px, transparent 1.5px);
-  background-size: 22px 22px;
-}
-
 .word-mark {
   --mark: 100%;
+  --ink: color-mix(in srgb, var(--primary) 34%, transparent);
   color: inherit;
-  background: linear-gradient(rgb(240 88 122 / 0.34), rgb(240 88 122 / 0.34)) no-repeat 0 92% / var(--mark) 0.45em;
+  background: linear-gradient(var(--ink), var(--ink)) no-repeat 0 92% / var(--mark) 0.45em;
   padding-inline: 0.04em;
   box-decoration-break: clone;
 }
@@ -646,32 +1192,6 @@
   background-color: rgb(0 0 0 / 0.72);
 }
 
-/* ThreeUI Typography Vortex, trimmed to the rules this page needs. */
-.typography-vortex-component {
-  position: relative;
-  isolation: isolate;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  background: #151515;
-  touch-action: auto;
-}
-
-.typography-vortex-component--light {
-  background: #eef1f6;
-}
-
-.typography-vortex-component canvas {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.typography-vortex-component__hint {
-  display: none;
-}
 
 .marquee-track {
   will-change: transform;

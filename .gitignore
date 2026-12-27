@@ -9,3 +9,6 @@ dist/
 .codex/
 .agents/
 .21st/
+.firebase/
+firebase-debug*.log
+.clasp.json

@@ -43,18 +43,26 @@ export function Experience() {
   }, { scope: root })
 
   return (
-    <section ref={root} id="experience" aria-labelledby="experience-title" className="overflow-hidden border-t border-border py-[clamp(6rem,16vh,11rem)]">
+    <section ref={root} id="experience" aria-labelledby="experience-title" className="overflow-hidden py-[clamp(6rem,16vh,11rem)]">
       <div className="px-5 md:px-10">
         <div className="grid gap-6 md:grid-cols-12 md:items-end md:gap-8">
           <h2 id="experience-title" className="display text-[clamp(2.75rem,5.4vw,5.75rem)] md:col-span-7">Experience</h2>
           <p className="max-w-[36ch] text-[17px] leading-relaxed text-muted-foreground md:col-span-4 md:col-start-9">I build technical experience through community leadership, outreach, events, hackathons, and constant hands-on learning.</p>
         </div>
-        <ol className="jobs mt-[clamp(3rem,8vh,5rem)] rounded-[28px] border border-border p-4 sm:p-6 md:p-10">
+        <ol className="jobs paper-panel dotted-panel mt-[clamp(3rem,8vh,5rem)] p-4 sm:p-6 md:p-10">
           {experience.map((job) => (
             <li key={job.company} className="job border-b border-border py-7 first:pt-0 last:border-b-0 last:pb-0">
-              <p className="text-[clamp(1.6rem,2.9vw,2.9rem)] font-bold leading-tight tracking-[-0.035em] [font-stretch:108%]">{job.company}</p>
-              <p className="mt-1.5 text-[15px] leading-relaxed text-muted-foreground">{job.skills.join(' · ')}</p>
-              <div className="mt-4">
+              <div className="flex items-center gap-2.5 sm:gap-3">
+                <span
+                  className="size-8 shrink-0 overflow-hidden rounded-[5px] bg-white ring-1 ring-foreground/10 sm:size-10 sm:rounded-[6px]"
+                  style={{ backgroundColor: job.logoBackground }}
+                >
+                  <img src={job.logo} alt="" width="40" height="40" loading="lazy" decoding="async" className="size-full object-contain" style={{ scale: job.logoScale }} />
+                </span>
+                <h3 className="min-w-0 text-[clamp(1.375rem,2.9vw,2.9rem)] font-bold leading-tight tracking-[-0.035em] [font-stretch:108%] sm:text-[clamp(1.6rem,2.9vw,2.9rem)]">{job.company}</h3>
+              </div>
+              <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">{job.skills.join(' · ')}</p>
+              <div className="mt-6">
                 {job.positions.map((position) => (
                   <div key={position.role} className="relative pb-5 pl-7 last:pb-0">
                     <span aria-hidden="true" className="absolute bottom-0 left-[5px] top-0 w-px bg-foreground/20 first:top-[7px] last:bottom-auto last:h-[7px] only:hidden" />

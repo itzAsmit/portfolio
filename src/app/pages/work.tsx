@@ -9,8 +9,8 @@ import { designs } from '@/lib/designs'
 
 function WorkRow({ project }: { project: Project }) {
   return (
-    <li
-      className="work-row group relative grid gap-6 border-t border-border py-8 md:grid-cols-12 md:gap-8 md:py-10"
+    <div
+      className="work-row paper-panel group relative grid gap-6 p-4 sm:p-6 md:grid-cols-12 md:gap-8 lg:p-8"
       data-cursor={project.locked ? 'Unlock case study' : 'Read case study'}
       data-cursor-icon={project.locked ? 'lock' : 'arrow'}
       data-cursor-bg={project.color}
@@ -28,7 +28,7 @@ function WorkRow({ project }: { project: Project }) {
         />
       </div>
       <div className="flex flex-col md:col-span-7">
-        <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[15px] font-medium text-muted-foreground">
+        <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[15px] font-medium text-muted-foreground md:pr-12">
           {project.category}
           {project.concept && <span className="rounded-full border border-current px-2.5 py-0.5 text-[13px] font-semibold">Concept</span>}
           {project.locked && (
@@ -38,8 +38,9 @@ function WorkRow({ project }: { project: Project }) {
           )}
         </p>
         <h2 className="display mt-3 text-[clamp(2.5rem,5.2vw,5.75rem)]">
-          <Link to={`#work/${project.id}`} className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:after:rounded-[20px] focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-ring">
+          <Link to={`#work/${project.id}`} className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:after:rounded-[28px] focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-ring">
             {project.name}
+            <ArrowUpRight aria-hidden="true" className="ml-2 inline-block size-7 align-middle transition-transform duration-500 ease-expo group-hover:-translate-y-1 group-hover:translate-x-1 md:absolute md:right-6 md:top-6 md:size-9 lg:right-8 lg:top-8" strokeWidth={1.5} />
           </Link>
         </h2>
         <p className="mt-4 max-w-[40ch] text-[clamp(1.1rem,1.4vw,1.3rem)] leading-snug">{project.summary}</p>
@@ -48,8 +49,7 @@ function WorkRow({ project }: { project: Project }) {
           <dd className="mt-1 text-[17px] font-semibold">{project.role}, {project.organization}</dd>
         </dl>
       </div>
-      <ArrowUpRight aria-hidden="true" className="absolute right-0 top-8 size-7 transition-transform duration-500 ease-expo group-hover:-translate-y-1 group-hover:translate-x-1 md:top-10 md:size-9" strokeWidth={1.5} />
-    </li>
+    </div>
   )
 }
 
@@ -75,20 +75,24 @@ export function WorkPage() {
         </p>
       </section>
       <ol className="px-5 pb-[clamp(5rem,14vh,10rem)] md:px-10" aria-label="Projects">
-        {projects.map((project) => <WorkRow key={project.id} project={project} />)}
+        {projects.map((project) => (
+          <li key={project.id} className="border-t border-border py-5 last:pb-0 md:py-7">
+            <WorkRow project={project} />
+          </li>
+        ))}
       </ol>
       <section aria-labelledby="work-designs-title" className="mx-5 border-t border-border pb-16 pt-8 md:mx-10 md:pt-12">
         <h2 id="work-designs-title" className="display text-[clamp(2.75rem,5.4vw,5.75rem)]">Designs by me.</h2>
         <PolaroidLineCarousel
-          className="mt-8 rounded-[20px]"
+          className="pl-work mt-8 rounded-[20px]"
           ariaLabel="Poster and ID card designs"
           slides={designs}
           height="clamp(455px, 83svh, 780px)"
           cardWidth={335}
           blurredBackdrop
-          background="#030405"
-          ink="#f6f5f2"
-          string="#979695"
+          background="var(--gallery-paper)"
+          ink="var(--gallery-ink)"
+          string="var(--gallery-cord)"
           autoplay={0}
         />
       </section>

@@ -23,7 +23,7 @@ export function BackToTop() {
       aria-label="Scroll to top"
       title="Scroll to top"
       className={cn(
-        'fixed bottom-5 right-5 z-[60] flex h-10 w-10 items-center justify-center rounded-full border border-primary/35 bg-primary/10 text-primary shadow-[0_8px_24px_-10px_#f0587a80] backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/60 hover:bg-primary/20 active:scale-90 md:bottom-6 md:right-6 md:h-11 md:w-11',
+        'accent-surface fixed bottom-5 right-5 z-[60] flex h-10 w-10 items-center justify-center rounded-full border border-primary/35 bg-secondary text-primary shadow-[0_8px_24px_-10px] shadow-primary/50 backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/60 hover:bg-primary hover:text-primary-foreground active:scale-90 md:bottom-6 md:right-6 md:h-11 md:w-11 dark:bg-primary/10 dark:hover:bg-primary/20 dark:hover:text-primary',
         shown ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-4 opacity-0'
       )}
     >

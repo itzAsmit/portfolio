@@ -9,9 +9,8 @@ export function Marked({ text, highlight }: Pick<Endorsement, 'text' | 'highligh
   return <>{text.slice(0, at)}<mark className="word-mark">{highlight}</mark>{text.slice(at + highlight.length)}</>
 }
 
-// Deeper than the cover's #f0587a: light text on that rose is only 3.3:1.
 export function RoleChip({ role }: Pick<Endorsement, 'role'>) {
-  return <span className="inline-block rounded-[4px] bg-[#b3244a] px-1.5 py-1 text-[12px] font-semibold leading-none text-[#fff5f7]">{role}</span>
+  return <span className="inline-block rounded-[4px] bg-primary px-1.5 py-1 text-[12px] font-semibold leading-none text-primary-foreground">{role}</span>
 }
 
 const tilts = [-1.1, 1.3, -0.7, 0.9, -1.4, 0.6]
@@ -38,7 +37,7 @@ export function InTheirWords() {
         <p className="max-w-[36ch] text-[17px] leading-relaxed text-muted-foreground md:col-span-4 md:col-start-9">A snapshot of the competitions, communities, and events shaping my path.</p>
       </div>
 
-      <div className="words-board mt-[clamp(3rem,8vh,5rem)] rounded-[28px] border border-border p-4 sm:p-6 md:p-10">
+      <div className="words-board paper-panel dotted-panel mt-[clamp(3rem,8vh,5rem)] p-4 sm:p-6 md:p-10">
         <ul className="grid gap-5 md:grid-cols-6 md:gap-6 lg:grid-cols-12">
           {cards.map((card, index) => (
             <li key={card.text} className={cn('word-card', spans[index])} style={{ '--tilt': `${tilts[index]}deg` } as CSSProperties}>

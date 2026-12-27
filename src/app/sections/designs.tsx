@@ -50,7 +50,7 @@ export function Designs() {
           <p className="max-w-[36ch] text-[17px] leading-relaxed text-muted-foreground md:col-span-4 md:col-start-9">Posters, cards and thumbnails made for the communities I run. Keep scrolling — the wheel turns with you.</p>
         </div>
         <div className="mt-[clamp(1.5rem,4vh,3rem)] min-h-0 flex-1">
-          <WorksWheel items={designs} label="Design Corner" progress={progress} onSeek={seek} />
+          <WorksWheel className="paper-panel bg-transparent md:min-h-0" items={designs} label="Design Corner" progress={progress} onSeek={seek} />
         </div>
       </div>
     </div>

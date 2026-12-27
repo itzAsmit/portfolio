@@ -3,6 +3,13 @@ import cameraChip from '../../assets/asmit-user.jpg'
 import candid from '../../assets/asmit-user.jpg'
 import subject from '../../assets/asmit-cutout.png'
 import benchScene from '../../assets/asmit-user.jpg'
+import ieiLogo from '../../assets/logos/iei sccse.png'
+import gdgLogo from '../../assets/logos/gdg.jpg'
+import algorandLogo from '../../assets/logos/algorand.jpg'
+import frostHacksLogo from '../../assets/logos/frosthacks.jpg'
+import magisticsLogo from '../../assets/logos/magistics.jpg'
+import miroLogo from '../../assets/logos/miro.png'
+import elevenLabsLogo from '../../assets/logos/elevenlabs-symbol.png'
 import { projects } from './projects'
 import type { Endorsement } from './projects'
 import type { ProjectId } from './routes.js'
@@ -12,10 +19,12 @@ export { projects }
 export type { CaseStudy, Endorsement, Film, Flow, Metric, Project, Quote, Shot } from './projects'
 export const photos = { cameraPortrait, cameraChip, candid, subject, benchScene }
 export const email = 'contact@asmitrishi.dev'
+export const secondaryEmail = 'rishibiswas00@gmail.com'
 export const phone = { label: '', href: '' }
 export const profiles = [
-  { label: 'Instagram', handle: '@asmittzzz', href: 'https://www.instagram.com/asmittzzz/' },
+  { label: 'Instagram', handle: 'asmittzzz', href: 'https://www.instagram.com/asmittzzz/' },
   { label: 'LinkedIn', handle: 'asmittzzz', href: 'https://www.linkedin.com/in/asmittzzz/' },
+  { label: 'Gmail', handle: secondaryEmail, href: `mailto:${secondaryEmail}` },
   { label: 'GitHub', handle: 'itzAsmit', href: 'https://github.com/itzAsmit' },
   { label: 'X', handle: 'aizenrishiii', href: 'https://x.com/aizenrishiii' },
 ]
@@ -28,11 +37,19 @@ export const projectNames = Object.fromEntries(projects.map((project) => [projec
 export const featuredProjects = projects
 
 export type ExperiencePosition = { role: string; dates?: string; body?: string }
-export type ExperienceItem = { company: string; skills: string[]; positions: ExperiencePosition[] }
+export type ExperienceItem = {
+  company: string
+  logo: string
+  logoBackground?: string
+  logoScale?: number
+  skills: string[]
+  positions: ExperiencePosition[]
+}
 
 export const experience: ExperienceItem[] = [
   {
     company: "IEI Students' Chapter CSE AOT",
+    logo: ieiLogo,
     skills: ['Project Management', 'Public Affairs', 'Research Skills', 'Analytical Skills', 'Organization Skills', 'Time Management'],
     positions: [
       {
@@ -54,6 +71,7 @@ export const experience: ExperienceItem[] = [
   },
   {
     company: 'Google Developer Groups on Campus AOT',
+    logo: gdgLogo,
     skills: ['Project Management', 'Project Planning', 'Event Planning', 'Public Affairs', 'Media Relations', 'Press Liaison', 'Publicist'],
     positions: [
       {
@@ -70,6 +88,7 @@ export const experience: ExperienceItem[] = [
   },
   {
     company: 'Algorand Blockchain Club AOT',
+    logo: algorandLogo,
     skills: ['Strategic Public Relations Planning', 'Public Affairs', 'Online PR', 'Poster Design', 'Graphic Design', 'Partner Relationship Management', 'Customer Relationship Management (CRM)'],
     positions: [
       {
@@ -81,6 +100,7 @@ export const experience: ExperienceItem[] = [
   },
   {
     company: 'FrostHacks',
+    logo: frostHacksLogo,
     skills: ['Analytical Skills', 'Event Planning', 'Project Management', 'Public Affairs', 'Research Skills', 'Social Media Advertising', 'Social Media Communications', 'Social Media Marketing', 'Teamwork', 'Financial Analysis'],
     positions: [
       {
@@ -92,6 +112,7 @@ export const experience: ExperienceItem[] = [
   },
   {
     company: 'Magistics',
+    logo: magisticsLogo,
     skills: ['Event Management', 'Event Organizing', 'Multi-task & Handle High-volume Workloads', 'Time Management', 'Social Media Outreach', 'Web Design', 'Poster Design', 'Website Building', 'Human Resources (HR)', 'Partner Relationship Management'],
     positions: [
       {
@@ -103,6 +124,8 @@ export const experience: ExperienceItem[] = [
   },
   {
     company: 'Miro',
+    logo: miroLogo,
+    logoBackground: '#ffdd33',
     skills: ['Marketing', 'Brand Ambassadorship'],
     positions: [
       {
@@ -114,6 +137,8 @@ export const experience: ExperienceItem[] = [
   },
   {
     company: 'ElevenLabs',
+    logo: elevenLabsLogo,
+    logoScale: 1.5,
     skills: ['Voice AI', 'Developer Relations', 'Community Building'],
     positions: [
       {
@@ -142,20 +167,19 @@ export const skills = [
 
 export const practice = [
   { title: 'Build', text: 'I learn by turning ideas into working software, from small experiments to hackathon prototypes.', tools: ['React', 'JavaScript', 'Python', 'Kotlin'] },
-  { title: 'Explore', text: 'I keep a curious eye on cloud platforms, open source, AI, and the tools shaping how people build.', tools: ['Google Cloud', 'Docker', 'Terraform', 'Open source'] },
+  { title: 'Explore', text: 'I keep a curious eye on cloud platforms, open source, AI, and the tools shaping how people build.', tools: ['Google Cloud', 'Docker', 'Open source'] },
   { title: 'Connect', text: 'I help technical communities communicate clearly, find collaborators, and make events worth showing up for.', tools: ['Outreach', 'Events', 'Partnerships', 'PR'] },
 ]
 
 export const about = {
-  title: 'Building at the intersection of code, creativity, and community.',
-  intro: "I'm Asmit Biswas, also known as Rishi a Computer Science and Engineering student at the Academy of Technology. I like building real stuff, breaking it, fixing it, and learning in the process.",
+  intro: 'I’m Asmit Biswas, also known as Rishi. I study Computer Science and Engineering at the Academy of Technology.',
+  approach: 'I like building real stuff, breaking it, fixing it, and learning in the process.',
   story: [
     { heading: 'Always exploring', body: 'I explore software development, web technologies, Android development, cloud tools, and emerging technology ecosystems.' },
     { heading: 'Learning by building', body: 'Hackathons, open-source exploration, and personal projects help me turn curiosity into working prototypes and useful experiments.' },
     { heading: 'Community matters', body: 'Outside development, I contribute through public relations, event organization, partnerships, developer outreach, and promotional campaigns.' },
     { heading: 'What comes next', body: 'I am continuously improving my engineering skills, collaborating with other developers, and contributing meaningfully to the technology ecosystem.' },
   ],
-  career: experience.map((item) => ({ company: item.company, role: item.positions[0].role, year: 'Now', dates: item.positions[0].dates ?? 'Community leadership', body: item.positions[0].body ?? '' })),
 }
 
 export const interests = [
@@ -165,7 +189,7 @@ export const interests = [
   { title: 'Fitness', text: 'A simple way to reset and return to the next problem with a clear head.' },
 ]
 
-export const toolkit = ['C', 'C++', 'Java', 'Python', 'JavaScript', 'React', 'Kotlin', 'Flutter', 'Node.js', 'Supabase', 'Firebase', 'Google Cloud', 'Docker', 'Terraform', 'Git', 'Figma']
+export const toolkit = ['C', 'C++', 'Java', 'Python', 'JavaScript', 'React', 'Kotlin', 'Flutter', 'Node.js', 'Supabase', 'Firebase', 'Google Cloud', 'Docker', 'Git', 'Figma']
 
 export const endorsements: { featured: Endorsement & { more: string }; quotes: Endorsement[] } = {
   featured: {

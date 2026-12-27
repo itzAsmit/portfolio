@@ -140,7 +140,7 @@ const HoldButton: React.FC<HoldButtonProps> = ({
     m.to = to;
     m.start = performance.now();
     const step = (now: number) => {
-      const t = duration > 0 ? Math.min(1, (now - m.start) / duration) : 1;
+      const t = duration > 0 ? Math.max(0, Math.min(1, (now - m.start) / duration)) : 1;
       m.p = m.from + (m.to - m.from) * ease(t);
       buttonRef.current?.style.setProperty('--hb-p', m.p.toFixed(4));
       if (t < 1) {
@@ -157,6 +157,9 @@ const HoldButton: React.FC<HoldButtonProps> = ({
     if (phaseRef.current !== 'holding') return;
     if (performance.now() - gesture.current.start < holdTime - 50) return;
     clearTimers();
+    cancelAnimationFrame(motion.current.raf);
+    motion.current.p = 1;
+    buttonRef.current?.style.setProperty('--hb-p', '1');
     go('done', inputRef.current);
     onHold?.();
     if (resetAfter > 0) {
@@ -173,6 +176,8 @@ const HoldButton: React.FC<HoldButtonProps> = ({
     if (!button) return false;
     gesture.current.start = performance.now();
     gesture.current.rect = button.getBoundingClientRect();
+    motion.current.p = 0;
+    button.style.setProperty('--hb-p', '0');
     go('holding', kind);
     drive(1, holdTime, LINEAR);
     timers.current.complete = window.setTimeout(complete, holdTime + 100);
@@ -181,8 +186,9 @@ const HoldButton: React.FC<HoldButtonProps> = ({
 
   const release = ({ drifted = false }: ReleaseOptions = {}) => {
     if (phaseRef.current !== 'holding') return;
-    clearTimers();
     const held = performance.now() - gesture.current.start;
+    if (!drifted && held >= holdTime) return complete();
+    clearTimers();
     go('idle');
     drive(0, releaseTime, EASE_OUT);
     if (!drifted && held < TAP_MS) onTap?.();
@@ -257,7 +263,10 @@ const HoldButton: React.FC<HoldButtonProps> = ({
 
   useEffect(() => {
     if (phase !== 'holding') return undefined;
-    const cancel = () => releaseRef.current({ drifted: true });
+    const cancel = () => {
+      gesture.current.pointerId = null;
+      releaseRef.current({ drifted: true });
+    };
     const onVisibility = () => {
       if (document.hidden) cancel();
     };
@@ -343,6 +352,7 @@ const HoldButton: React.FC<HoldButtonProps> = ({
       onPointerLeave={handlePointerLeave}
       onKeyDown={handleKeyDown}
       onKeyUp={handleKeyUp}
+      onBlur={() => { if (inputRef.current === 'key') release({ drifted: true }); }}
       onContextMenu={e => e.preventDefault()}
     >
       <style>{STYLE}</style>

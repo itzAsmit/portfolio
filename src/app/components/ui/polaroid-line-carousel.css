@@ -1,14 +1,73 @@
 .pl-root {
+  --pl-muted: color-mix(in srgb, var(--pl-ink) 55%, transparent);
+  --pl-line: color-mix(in srgb, var(--pl-ink) 18%, transparent);
   position: relative;
   width: 100%;
   overflow: hidden;
-  background: var(--pl-bg);
   color: var(--pl-ink);
   user-select: none;
   -webkit-user-select: none;
   touch-action: pan-y;
   outline: none;
   cursor: grab;
+}
+
+.pl-paper {
+  position: absolute;
+  inset: 0;
+  background: var(--pl-bg);
+  pointer-events: none;
+}
+
+.pl-work {
+  --gallery-paper: #030405;
+  --gallery-ink: #f6f5f2;
+  --gallery-cord: #979695;
+  --glass-edge: rgb(255 255 255 / .1);
+  --glass-shine: rgb(255 255 255 / .035);
+  --poster-reflection: .045;
+  --glass-shadow: rgb(0 0 0 / .28);
+  --pl-muted: #d0cace;
+  box-shadow: 0 16px 40px -16px var(--glass-shadow);
+}
+
+[data-theme="light"] .pl-work {
+  --gallery-paper: color-mix(in srgb, var(--background) 76%, var(--primary));
+  --gallery-ink: #352217;
+  --gallery-cord: #62442b;
+  --glass-edge: rgb(80 48 31 / .14);
+  --glass-shine: rgb(255 253 247 / .48);
+  --poster-reflection: .15;
+  --glass-shadow: rgb(80 48 31 / .18);
+  --pl-muted: #452e1f;
+  --pl-line: color-mix(in srgb, var(--gallery-ink) 66%, transparent);
+}
+
+/* Frost only the backing so the prints and the controls stay sharp. */
+.pl-work .pl-paper {
+  opacity: .7;
+  border-radius: inherit;
+  overflow: hidden;
+  backdrop-filter: blur(14px) saturate(125%);
+  background:
+    linear-gradient(120deg, var(--glass-shine), transparent 32%, transparent 70%, var(--glass-shine) 125%),
+    color-mix(in srgb, var(--pl-bg) 48%, transparent);
+}
+
+.pl-work .pl-paper::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(115deg, transparent 14%, var(--glass-shine) 28%, transparent 43%);
+  box-shadow:
+    inset 0 0 0 1px var(--glass-edge),
+    inset 0 -1px 2px var(--glass-shadow);
+}
+
+.pl-work .pl-backdrop {
+  filter: blur(38px) saturate(130%);
+  opacity: var(--poster-reflection);
 }
 
 .pl-root[data-drag='1'] {

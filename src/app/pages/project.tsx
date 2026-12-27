@@ -35,6 +35,69 @@ function Shots({ shots, onZoom }: { shots: Shot[]; onZoom: (shot: Shot) => void 
   )
 }
 
+function Architecture({ diagram }: { diagram: NonNullable<CaseStudy['architecture']> }) {
+  const lens = useRef<HTMLSpanElement>(null)
+  const detailWidth = 1600
+  const detailHeight = detailWidth * diagram.height / diagram.width
+
+  function hideLens() {
+    if (lens.current) lens.current.style.opacity = '0'
+  }
+
+  function magnify(event: PointerEvent<HTMLAnchorElement>) {
+    const detail = lens.current
+    if (!detail || event.pointerType !== 'mouse') return
+    const { left, top, width, height } = event.currentTarget.getBoundingClientRect()
+    const x = event.clientX - left
+    const y = event.clientY - top
+    const { offsetWidth: w, offsetHeight: h } = detail
+    const clamp = (value: number, max: number) => Math.max(0, Math.min(value, max))
+    // Keep the original label visible and center its close-up even at the edges.
+    const dx = clamp(x - w / 2, width - w)
+    const gap = 16
+    const roomBelow = Math.min(height - y, window.innerHeight - event.clientY)
+    const dy = clamp(roomBelow >= h + gap ? y + gap : y - h - gap, height - h)
+    const sx = clamp(x / width * detailWidth - w / 2, detailWidth - w)
+    const sy = clamp(y / height * detailHeight - h / 2, detailHeight - h)
+    detail.style.transform = `translate(${dx}px, ${dy}px)`
+    if (!detail.style.backgroundImage) detail.style.backgroundImage = `url(${diagram.src})`
+    detail.style.backgroundPosition = `${-sx}px ${-sy}px`
+    detail.style.opacity = '1'
+  }
+
+  return (
+    <figure className="project-block mt-8 max-w-[40rem]">
+      <a
+        href={diagram.src}
+        target="_blank"
+        rel="noopener"
+        className={cn('relative block cursor-zoom-in overflow-hidden', screen)}
+        onPointerMove={magnify}
+        onPointerLeave={hideLens}
+        onWheel={hideLens}
+      >
+        <img src={diagram.src} alt={diagram.alt} width={diagram.width} height={diagram.height}
+          loading="lazy" decoding="async" className="block h-auto w-full" />
+        <span
+          ref={lens}
+          aria-hidden="true"
+          className="pointer-events-none absolute left-0 top-0 h-[min(11rem,25svh)] w-80 max-w-full rounded-2xl bg-no-repeat opacity-0 shadow-2xl ring-2 ring-white/60 motion-safe:transition-opacity"
+          style={{ backgroundSize: `${detailWidth}px auto` }}
+        />
+        <span className="sr-only">Open the full-size diagram in a new tab</span>
+      </a>
+      <figcaption className="mt-6 grid grid-cols-[repeat(auto-fit,minmax(min(100%,17rem),1fr))] gap-6">
+        {diagram.stages.map((stage) => (
+          <div key={stage.title}>
+            <p className="text-[19px] font-bold tracking-tight">{stage.title}</p>
+            <p className="mt-2 text-[17px] leading-relaxed">{stage.body}</p>
+          </div>
+        ))}
+      </figcaption>
+    </figure>
+  )
+}
+
 function Compare({ before, after }: { before: Shot; after: Shot }) {
   const frame = useRef<HTMLDivElement>(null)
   const range = useRef<HTMLInputElement>(null)
@@ -234,6 +297,7 @@ function CaseStudyPage({ project, study, filmLink }: { project: Project; study: 
   const root = useRef<HTMLElement>(null)
   const viewer = useRef<HTMLDialogElement>(null)
   const [zoom, setZoom] = useState<Shot | null>(null)
+  const architecture = study.architecture
   const cover = study.cover ?? project.cover
   const isKinetiq = project.id === 'kinetiq'
 
@@ -406,6 +470,7 @@ function CaseStudyPage({ project, study, filmLink }: { project: Project; study: 
 
           <section className="mt-20" aria-labelledby="decisions-title">
             <h2 id="decisions-title" className={cn('project-block', heading)}>{study.installation ? 'How it works' : 'Key decisions'}</h2>
+            {architecture && <Architecture diagram={architecture} />}
             <ol>
               {study.decisions.map((decision, index) => (
                 <li key={decision.title} className="project-block mt-10 border-t border-border pt-8">
@@ -513,7 +578,13 @@ function CaseStudyPage({ project, study, filmLink }: { project: Project; study: 
               <ul className="mt-5 flex flex-wrap gap-2.5">
                 {project.stack.map((item) => (
                   <li key={item.name} className="inline-flex items-center gap-2 rounded-full border border-border px-3.5 py-1.5 text-[15px] font-medium">
-                    {item.logo && <img src={item.logo} alt="" width="24" height="24" aria-hidden="true" className="size-[18px] shrink-0" loading="lazy" decoding="async" />}
+                    <img src={item.logo} alt="" width="18" height="18" loading="lazy" decoding="async"
+                      className={cn('size-[18px] shrink-0',
+                        item.logoTone === 'mono' && 'dark:invert',
+                        item.logoTone === 'dark' && 'dark:invert dark:hue-rotate-180',
+                        item.logoTone === 'light' && 'brightness-[.6] dark:brightness-100',
+                        !item.logoTone && 'dark:brightness-125',
+                      )} />
                     {item.name}
                   </li>
                 ))}

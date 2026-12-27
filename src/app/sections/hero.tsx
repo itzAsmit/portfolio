@@ -1,11 +1,10 @@
 import { useRef } from 'react'
-import { ArrowDown, ArrowUpRight } from 'lucide-react'
+import { ArrowDown } from 'lucide-react'
 import { gsap, SplitText, useGSAP, cinematic, motionOk } from '@/lib/gsap'
-import { Link, useNavigation } from '@/lib/navigation'
+import { useNavigation } from '@/lib/navigation'
 import { photos } from '@/lib/content'
 import { NoteCards, NoteMarks, bindNotes, hideNotes, layoutNotes, noteAt, revealNotes, type Note } from '@/sections/hero-notes'
 import { StarTrails, FocusPoint, Viewfinder, exposure, exposureSeconds, clock, type CoverContext } from '@/sections/hero-exposure'
-import { FlowButton } from '@/components/ui/flow-button'
 
 function setHeaderTone(clear: boolean) {
   if (clear) document.documentElement.dataset.headerTone = 'clear'
@@ -52,7 +51,7 @@ function HeroStage() {
             </div>
           </div>
           <StarTrails />
-          <div className="cover-type absolute inset-x-0 px-5 text-[#f4f4f1] md:px-10">
+          <div className="cover-type absolute inset-x-0 px-5 text-cover-ink md:px-10">
             <h1 id="home-title" className="whitespace-nowrap text-[16vw] font-[820] uppercase leading-[0.8] tracking-[-0.02em] [font-stretch:125%] md:text-center md:text-[calc((100vw-6rem)/10.45)]">
               <span className="sr-only normal-case">Asmit Biswas</span>
               <span aria-hidden="true" className="hero-first block md:inline-block"><span className="hero-name-part block md:inline-block">Asmit</span></span>{' '}
@@ -69,14 +68,14 @@ function HeroStage() {
           <FocusPoint />
           {/* Corner brackets for the `frame` hero preview layout (portrait screens only). */}
           <div className="hero-photo-frame pointer-events-none absolute z-[4]" aria-hidden="true">
-            <span className="absolute size-7 -translate-x-[0.9rem] -translate-y-[0.9rem] border-l-2 border-t-2 border-[#f4f4f1]/85" />
-            <span className="absolute right-0 top-0 size-7 translate-x-[0.9rem] -translate-y-[0.9rem] border-r-2 border-t-2 border-[#f4f4f1]/85" />
-            <span className="absolute bottom-0 left-0 size-7 -translate-x-[0.9rem] translate-y-[0.9rem] border-b-2 border-l-2 border-[#f4f4f1]/85" />
-            <span className="absolute bottom-0 right-0 size-7 translate-x-[0.9rem] translate-y-[0.9rem] border-b-2 border-r-2 border-[#f4f4f1]/85" />
+            <span className="absolute size-7 -translate-x-[0.9rem] -translate-y-[0.9rem] border-l-2 border-t-2 border-cover-ink/85" />
+            <span className="absolute right-0 top-0 size-7 translate-x-[0.9rem] -translate-y-[0.9rem] border-r-2 border-t-2 border-cover-ink/85" />
+            <span className="absolute bottom-0 left-0 size-7 -translate-x-[0.9rem] translate-y-[0.9rem] border-b-2 border-l-2 border-cover-ink/85" />
+            <span className="absolute bottom-0 right-0 size-7 translate-x-[0.9rem] translate-y-[0.9rem] border-b-2 border-r-2 border-cover-ink/85" />
           </div>
         </div>
       </div>
-      <div className="cover-copy relative z-10 flex h-full flex-col justify-end px-5 pt-[calc(var(--header-height)+1.25rem)] text-[#f4f4f1] md:px-10 md:pb-10">
+      <div className="cover-copy relative z-10 flex h-full flex-col justify-end px-5 pt-[calc(var(--header-height)+1.25rem)] text-cover-ink md:px-10 md:pb-10">
         <div className="hero-lead md:w-[26rem]">
           <div className="hero-fade">
             <p className="mb-4 text-[17px] font-semibold md:text-base">
@@ -86,9 +85,6 @@ function HeroStage() {
               </span>
             </p>
             <p className="text-lg leading-snug md:text-[1.35rem]">I build software, explore emerging technologies, and bring developer communities together.</p>
-            <div className="mt-6 hidden flex-wrap gap-3 md:flex">
-              <FlowButton to="#contact" text="Connect with me" tone="light" />
-            </div>
           </div>
         </div>
       </div>
@@ -103,13 +99,13 @@ function HeroStage() {
 // below the lg breakpoint.
 function HeroMobile() {
   return (
-    <div className="hero-mobile relative overflow-hidden bg-[#0a0a0c] pb-14 text-[#f4f4f1] lg:hidden dark:bg-background">
+    <div className="hero-mobile relative overflow-hidden bg-[#0a0a0c] pb-14 text-cover-ink lg:hidden dark:bg-background">
       <div className="relative z-10 px-5 pt-[calc(var(--header-height)+1.75rem)]">
-        <p className="hero-mobile-reveal flex items-center gap-3 text-[21px] text-[#f4f4f1]/75" style={{ fontFamily: 'var(--font-hand)' }}>
-          <span aria-hidden="true" className="h-px w-8 bg-[#f4f4f1]/70" />
+        <p className="hero-mobile-reveal flex items-center gap-3 text-[21px] text-cover-ink/75" style={{ fontFamily: 'var(--font-hand)' }}>
+          <span aria-hidden="true" className="h-px w-8 bg-cover-ink/70" />
           Hello, I&rsquo;m
         </p>
-        <h1 className="mt-3 text-[16.5vw] font-[820] uppercase leading-[0.88] tracking-[-0.02em] text-[#f4f4f1] [font-stretch:118%]">
+        <h1 className="mt-3 text-[16.5vw] font-[820] uppercase leading-[0.88] tracking-[-0.02em] text-cover-ink [font-stretch:118%]">
           <span className="hero-mobile-name-part block">Asmit</span>
           <span className="hero-mobile-name-part block">Biswas</span>
         </h1>
@@ -126,23 +122,23 @@ function HeroMobile() {
         />
         <Viewfinder />
         <div className="hero-mobile-focus absolute left-[36.5%] top-[37%] z-10" aria-hidden="true">
-          <svg viewBox="0 0 40 40" className="block size-11 -translate-x-1/2 -translate-y-1/2 overflow-visible text-[#f4f4f1]" fill="none" stroke="currentColor" strokeWidth="1.5">
+          <svg viewBox="0 0 40 40" className="block size-11 -translate-x-1/2 -translate-y-1/2 overflow-visible text-cover-ink" fill="none" stroke="currentColor" strokeWidth="1.5">
             <path vectorEffect="non-scaling-stroke" d="M0 11V0h11M29 0h11v11M40 29v11H29M11 40H0V29" />
           </svg>
         </div>
       </figure>
 
       <div className="relative z-10 -mt-3 px-5">
-        <span aria-hidden="true" className="hero-mobile-reveal block h-[3px] w-14 rounded-full bg-[#f4f4f1]/80" />
+        <span aria-hidden="true" className="hero-mobile-reveal block h-[3px] w-14 rounded-full bg-cover-ink/80" />
         <h2 className="hero-mobile-reveal mt-5 text-[1.7rem] font-bold leading-[1.18] tracking-[-0.02em] [font-stretch:105%]">
           Computer Science &amp; Engineering student at Academy of Technology
         </h2>
-        <p className="hero-mobile-reveal mt-5 text-[1.08rem] leading-relaxed text-[#f4f4f1]/75">
-          I build <span className="font-semibold text-[#f4f4f1]">software</span>, explore{' '}
-          <span className="font-semibold text-[#f4f4f1]">emerging technologies</span>, and bring{' '}
-          <span className="font-semibold text-[#f4f4f1]">developer communities</span> together.
+        <p className="hero-mobile-reveal mt-5 text-[1.08rem] leading-relaxed text-cover-ink/75">
+          I build <span className="font-semibold text-cover-ink">software</span>, explore{' '}
+          <span className="font-semibold text-cover-ink">emerging technologies</span>, and bring{' '}
+          <span className="font-semibold text-cover-ink">developer communities</span> together.
         </p>
-        <p className="hero-mobile-reveal mt-9 flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.3em] text-[#f4f4f1]/45">
+        <p className="hero-mobile-reveal mt-9 flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.3em] text-cover-ink/45">
           Scroll
           <ArrowDown aria-hidden="true" className="scroll-cue size-3.5" strokeWidth={2} />
         </p>
@@ -164,14 +160,9 @@ function HeroStatement() {
         <p className="statement-line display max-w-[11ch] text-[clamp(2.6rem,8vw,4.75rem)] tracking-[-0.03em] text-primary lg:text-[clamp(2.25rem,3.55vw,4.5rem)]">
           Developer in progress. Community builder by choice.
         </p>
-        <div className="statement-detail mt-8 max-w-[23rem]">
-          <p className="text-[17px] leading-relaxed text-muted-foreground">
-            I learn by building, experimenting, participating in hackathons, and helping technical communities find their people.
-          </p>
-          <Link to="#work" className="mt-5 inline-flex items-center gap-1.5 text-[17px] font-semibold underline decoration-1 underline-offset-[6px] hover:decoration-2">
-            Explore my work <ArrowUpRight aria-hidden="true" className="size-4" strokeWidth={2} />
-          </Link>
-        </div>
+        <p className="statement-detail mt-8 max-w-[23rem] text-[17px] leading-relaxed text-muted-foreground">
+          I learn by building, experimenting, participating in hackathons, and helping technical communities find their people.
+        </p>
       </div>
     </div>
   )
@@ -478,6 +469,9 @@ export function Hero() {
           start: 'top top',
           end: '+=160%',
           pin: true,
+          // The footer can survive About → Home. Apply this pin's spacing
+          // before measuring any sections below it, regardless of mount order.
+          refreshPriority: 1,
           scrub: 0.9,
           anticipatePin: 1,
         },
@@ -494,16 +488,6 @@ export function Hero() {
         .from(q('.statement-detail'), { y: 28, opacity: 0, duration: 0.3, ease: 'power2.out' }, 0.92)
         .to({}, { duration: 0.3 })
 
-      const lead = q('.hero-lead')[0] as HTMLElement
-      const detail = q('.statement-detail')[0] as HTMLElement
-      const syncInteractivity = () => {
-        const time = timeline.time()
-        lead.style.pointerEvents = time > 0.2 ? 'none' : ''
-        detail.style.pointerEvents = time > 1.1 ? 'auto' : 'none'
-      }
-      timeline.eventCallback('onUpdate', syncInteractivity)
-      syncInteractivity()
-
       const tone = gsap.timeline({
         scrollTrigger: {
           trigger: q('.hero-pin')[0],
@@ -518,24 +502,9 @@ export function Hero() {
         return trigger ? trigger.start + (trigger.end - trigger.start) * 0.94 : null
       }
       const release = registerAnchor('my-story', storyPosition)
-      const statement = q('.hero-statement')[0]
-      const revealOnFocus = () => {
-        const y = storyPosition()
-        if (y != null && window.scrollY < y - 2) window.scrollTo({ top: y, behavior: 'instant' })
-      }
-      statement.addEventListener('focusin', revealOnFocus)
-      const returnOnFocus = () => {
-        const trigger = timeline.scrollTrigger
-        if (trigger && window.scrollY > trigger.start + 2) window.scrollTo({ top: trigger.start, behavior: 'instant' })
-      }
-      lead.addEventListener('focusin', returnOnFocus)
 
       return () => {
         cleanups.forEach((cleanup) => cleanup())
-        statement.removeEventListener('focusin', revealOnFocus)
-        lead.removeEventListener('focusin', returnOnFocus)
-        lead.style.pointerEvents = ''
-        detail.style.pointerEvents = ''
         release()
         tone.kill()
         setHeaderTone(false)
@@ -547,7 +516,7 @@ export function Hero() {
 
   return (
     <section ref={root} className="hero-sequence relative" aria-labelledby="home-title">
-      <div className="hero-pin relative bg-background">
+      <div className="hero-pin relative">
         <div className="hero-stage relative hidden h-[100svh] min-h-[560px] overflow-hidden lg:block">
           <HeroStage />
         </div>
