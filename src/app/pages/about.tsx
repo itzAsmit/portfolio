@@ -13,7 +13,7 @@ export function AboutPage() {
   const root = useRef<HTMLDivElement>(null)
 
   const openResume = () => {
-    window.open('https://drive.google.com/file/d/1cG2_gbOlK4X4q0uqaFXYXcdTSiorW94X/view', '_blank', 'noopener,noreferrer')
+    window.open('https://drive.google.com/file/d/17sGLsGbZ1Xg3-b_O-pYIdls4lIkIOfYo/view?usp=sharing', '_blank', 'noopener,noreferrer')
   }
 
   useGSAP(() => {
