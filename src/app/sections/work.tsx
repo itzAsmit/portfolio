@@ -82,7 +82,7 @@ function Chapter({ project, index }: { project: Project; index: number }) {
           )}
 
           <figure className="chapter-figure relative mt-8 md:hidden">
-            <img src={project.cover.src} alt={project.cover.alt} width={project.cover.width} height={project.cover.height} loading="lazy" decoding="async" className="w-full rounded-lg shadow-[0_20px_40px_-20px_rgb(0_0_0/0.5)]" />
+            <img src={project.cover.src} srcSet={project.cover.srcSet} sizes="(min-width: 768px) 56vw, 100vw" alt={project.cover.alt} width={project.cover.width} height={project.cover.height} loading="lazy" decoding="async" className="w-full rounded-lg shadow-[0_20px_40px_-20px_rgb(0_0_0/0.5)]" />
           </figure>
 
           <dl className={cn('flex flex-wrap gap-y-6', isKinetiq ? 'mt-7 gap-x-7 lg:gap-x-12' : 'mt-10 gap-x-12 md:mt-auto md:pt-10')}>
@@ -106,7 +106,7 @@ function Chapter({ project, index }: { project: Project; index: number }) {
 
         <figure aria-hidden="true" className={cn('pointer-events-none absolute inset-y-0 right-0 hidden w-[52%] items-center justify-center pr-10 pt-[var(--header-height)] md:flex', isKinetiq && 'lg:w-[56%]')}>
           <img
-            src={project.cover.src}
+            src={project.cover.src} srcSet={project.cover.srcSet} sizes="(min-width: 768px) 56vw, 100vw"
             alt=""
             width={project.cover.width}
             height={project.cover.height}

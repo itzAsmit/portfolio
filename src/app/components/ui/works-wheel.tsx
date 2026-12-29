@@ -24,6 +24,7 @@ export interface WorksWheelItem {
   title: string;
   /** Cover art. Any src an <img> takes. */
   image: string;
+  srcSet?: string;
   /** Where the card links to. Omit for a wheel that only browses. */
   href?: string;
 }
@@ -322,6 +323,8 @@ export function WorksWheel({
                       }}
                       onLoad={(event) => readAspect(i, event.currentTarget)}
                       src={item.image}
+                      srcSet={item.srcSet}
+                      sizes={stage.w ? `${Math.ceil(metrics.widths[i] ?? metrics.cardW)}px` : "(max-width: 767px) 88vw, 34vw"}
                       loading="lazy"
                       decoding="async"
                       alt={item.title}

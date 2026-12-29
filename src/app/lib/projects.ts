@@ -1,8 +1,8 @@
 import type { ProjectId } from './routes.js'
-import kinetiqTerminal from '../../assets/kinetiq/terminal.png'
+import kinetiqTerminal from '../../assets/kinetiq/terminal.png?responsive'
 import kinetiqArchitecture from '../../assets/kinetiq/diagram.webp'
-import kinetiqFindStream from '../../assets/kinetiq/find_stream.png'
-import kinetiqPostGeneration from '../../assets/kinetiq/post_generation.png'
+import kinetiqFindStream from '../../assets/kinetiq/find_stream.png?responsive'
+import kinetiqPostGeneration from '../../assets/kinetiq/post_generation.png?responsive'
 import pythonLogo from '../../assets/tech/python.svg'
 import richLogo from '../../assets/tech/rich.svg'
 import ytDlpLogo from '../../assets/tech/yt-dlp.svg'
@@ -20,15 +20,15 @@ import mediapipeLogo from '../../assets/tech/mediapipe.svg'
 import gradleLogo from '../../assets/tech/gradle.svg'
 import yoloLogo from '../../assets/tech/yolo.svg'
 import botCoverLocked from '../../assets/work/bot-cover-locked.svg'
-import gmCover from '../../assets/work/gm_cover.png'
-import gmLeaderboard from '../../assets/work/leaderboard.png'
-import gmPlayerCard from '../../assets/work/player_card.png'
-import gmGamesCard from '../../assets/work/games_card.png'
-import gmHallOfFame from '../../assets/work/hall_of_fame.png'
-import gmAdminLogin from '../../assets/work/admin_login.png'
-import gmAdminCreateGame from '../../assets/work/admin_create_game.png'
-import gmAdminManageSeason from '../../assets/work/admin_manage_season.png'
-import gmAdminActivityLogs from '../../assets/work/admin_activity_logs.png'
+import gmCover from '../../assets/work/gm_cover.png?responsive'
+import gmLeaderboard from '../../assets/work/leaderboard.png?responsive'
+import gmPlayerCard from '../../assets/work/player_card.png?responsive'
+import gmGamesCard from '../../assets/work/games_card.png?responsive'
+import gmHallOfFame from '../../assets/work/hall_of_fame.png?responsive'
+import gmAdminLogin from '../../assets/work/admin_login.png?responsive'
+import gmAdminCreateGame from '../../assets/work/admin_create_game.png?responsive'
+import gmAdminManageSeason from '../../assets/work/admin_manage_season.png?responsive'
+import gmAdminActivityLogs from '../../assets/work/admin_activity_logs.png?responsive'
 import reactLogo from '../../assets/tech/react.svg'
 import typescriptLogo from '../../assets/tech/typescript.svg'
 import viteLogo from '../../assets/tech/vite.svg'
@@ -46,7 +46,7 @@ import vitestLogo from '../../assets/tech/vitest.svg'
 import rechartsLogo from '../../assets/tech/recharts.svg'
 
 export type Metric = { value: string; label: string }
-export type Shot = { src: string; alt: string; width: number; height: number; caption?: string }
+export type Shot = { src: string; srcSet?: string; alt: string; width: number; height: number; caption?: string }
 export type Quote = { text: string; source: string }
 // Card copy: `role` is the label chip, `text` the heading, `highlight` is quoted verbatim from `text`, `more` the body line.
 // `kicker` and `sub` stack above the heading on the featured card only.
@@ -61,7 +61,6 @@ export type CaseStudy = {
   architecture?: Shot & { stages: { title: string; body: string }[] }
   installation?: {
     command: string
-    requirements: string
     platforms: { name: string; commands: string }[]
     launch: string
     firstRun: string
@@ -113,7 +112,7 @@ type Teaser = {
 export type Project = Teaser & ((CaseStudy & { locked?: never }) | { locked: true })
 
 const kinetiqScreenshot: Shot = {
-  src: kinetiqTerminal,
+  ...kinetiqTerminal,
   alt: 'Kinetiq running in PowerShell with Codex selected and the Clip a video or stream option highlighted',
   width: 1282,
   height: 597,
@@ -144,10 +143,9 @@ export const projects: Project[] = [
     ],
     full: true,
     installation: {
-      command: 'uv tool install git+https://github.com/itzAsmit/Kinetiq.git',
-      requirements: 'Start with a recent version of Python and at least 3 GB of free space. On Linux, install Git, uv, FFmpeg and FFprobe using your distribution’s package manager or the tools’ own installers. For YouTube downloads, add Deno or Node.js. On macOS and Windows, use the commands below for any tools you need.',
+      command: 'uv python install\nuv tool install git+https://github.com/itzAsmit/Kinetiq.git\nuv tool update-shell',
       platforms: [
-        { name: 'macOS · Homebrew', commands: 'brew install git uv ffmpeg deno' },
+        { name: 'macOS · Homebrew', commands: 'brew install git uv ffmpeg-full deno' },
         { name: 'Windows · PowerShell', commands: 'winget install Git.Git\nwinget install astral-sh.uv\nwinget install Gyan.FFmpeg\nwinget install DenoLand.Deno' },
       ],
       launch: 'kinetiq',
@@ -202,7 +200,7 @@ export const projects: Project[] = [
             caption: 'The main menu after setup. The status line confirms the tools are ready, and the menu shows which AI will rank the clips.',
           },
           {
-            src: kinetiqFindStream,
+            ...kinetiqFindStream,
             alt: 'Kinetiq showing a three-hour, 21-minute YouTube stream by Windah Basudara in the GTA 6 search results',
             width: 1920,
             height: 1007,
@@ -249,7 +247,7 @@ export const projects: Project[] = [
       body: 'Kinetiq exports vertical MP4s with a title bar, timed captions and normalized audio. Each clip comes with a three-frame preview for a quick framing check. POSTING.md collects titles, captions, hashtags and source timestamps. For a closer look, clips.json records the score, layout, source resolution and audio match confidence behind each cut.',
       shots: [
         {
-          src: kinetiqPostGeneration,
+          ...kinetiqPostGeneration,
           alt: 'Kinetiq output summary listing two saved clips, their scores, durations, filenames and output folder',
           width: 1920,
           height: 1007,
@@ -404,20 +402,20 @@ export const projects: Project[] = [
         title: 'A player site that reads like a season',
         body: 'The public site is ordered the way a competitor follows a season: a hero announcing the active season, a live leaderboard, game cards with results, player cards with individual stats, and a hall of fame that keeps records visible after a season ends. I kept the visual language monochrome and restrained with a single red accent, so results — not decoration — carry the page.',
         shots: [
-          { src: gmLeaderboard, alt: 'The Gaming Marathon leaderboard with ranked players and their points', width: 1330, height: 887, caption: 'The live leaderboard — season standings ranked by points, reshuffled as results land' },
-          { src: gmGamesCard, alt: 'Game cards listing the season games with their results', width: 1145, height: 777, caption: 'Game cards — every fixture with its kickoff time and result, grouped under its season' },
-          { src: gmPlayerCard, alt: 'A player card with the competitor avatar and individual season stats', width: 1128, height: 782, caption: 'Player cards — one competitor, their avatar and the individual stats behind their rank' },
-          { src: gmHallOfFame, alt: 'The hall of fame section preserving season champions and records', width: 1897, height: 887, caption: 'The hall of fame — champions and records that stay visible long after a season closes' },
+          { ...gmLeaderboard, alt: 'The Gaming Marathon leaderboard with ranked players and their points', width: 1330, height: 887, caption: 'The live leaderboard — season standings ranked by points, reshuffled as results land' },
+          { ...gmGamesCard, alt: 'Game cards listing the season games with their results', width: 1145, height: 777, caption: 'Game cards — every fixture with its kickoff time and result, grouped under its season' },
+          { ...gmPlayerCard, alt: 'A player card with the competitor avatar and individual season stats', width: 1128, height: 782, caption: 'Player cards — one competitor, their avatar and the individual stats behind their rank' },
+          { ...gmHallOfFame, alt: 'The hall of fame section preserving season champions and records', width: 1897, height: 887, caption: 'The hall of fame — champions and records that stay visible long after a season closes' },
         ],
       },
       {
         title: 'An admin console that operates the season',
         body: 'Everything the public site displays is managed in a separate gated console: sign-in, a dashboard, and modules for games, players, seasons, hall of fame entries, items and activity logs. Admins create games with kickoff times, open and close seasons, and edit results through forms and tables built for repetition — while an activity log records who changed what. The console is the product\u2019s back office: the season runs through it.',
         shots: [
-          { src: gmAdminLogin, alt: 'The Gaming Marathon admin console login screen', width: 1895, height: 890, caption: 'Admin sign-in — the console sits behind its own gate, separate from the public site' },
-          { src: gmAdminCreateGame, alt: 'The admin form for creating a game with date, time and scoring details', width: 1897, height: 891, caption: 'Creating a game — kickoff date and time, scoring and details, published straight to the player site' },
-          { src: gmAdminManageSeason, alt: 'The admin panel for managing seasons and their games', width: 1897, height: 891, caption: 'Managing seasons — open a season, attach its games, then close it out and archive it' },
-          { src: gmAdminActivityLogs, alt: 'The admin activity log listing recent changes made through the console', width: 1897, height: 891, caption: 'Activity logs — every admin change recorded, so the season keeps an audit trail' },
+          { ...gmAdminLogin, alt: 'The Gaming Marathon admin console login screen', width: 1895, height: 890, caption: 'Admin sign-in — the console sits behind its own gate, separate from the public site' },
+          { ...gmAdminCreateGame, alt: 'The admin form for creating a game with date, time and scoring details', width: 1897, height: 891, caption: 'Creating a game — kickoff date and time, scoring and details, published straight to the player site' },
+          { ...gmAdminManageSeason, alt: 'The admin panel for managing seasons and their games', width: 1897, height: 891, caption: 'Managing seasons — open a season, attach its games, then close it out and archive it' },
+          { ...gmAdminActivityLogs, alt: 'The admin activity log listing recent changes made through the console', width: 1897, height: 891, caption: 'Activity logs — every admin change recorded, so the season keeps an audit trail' },
         ],
       },
       {
@@ -462,6 +460,6 @@ export const projects: Project[] = [
     ],
     color: '#f3f3ef',
     ink: '#141416',
-    cover: { src: gmCover, alt: 'The Gaming Marathon website hero with Apply Now, Join Discord and Join WhatsApp buttons', width: 1892, height: 890 },
+    cover: { ...gmCover, alt: 'The Gaming Marathon website hero with Apply Now, Join Discord and Join WhatsApp buttons', width: 1892, height: 890 },
   }
 ]

@@ -16,6 +16,8 @@ import * as React from "react"
 
 export type Slide = {
   image: string
+  srcSet?: string
+  thumbnail?: string
   title?: string
   caption?: string
   alt?: string
@@ -303,7 +305,7 @@ export default function PolaroidLineCarousel({
     >
       <div className="pl-paper" aria-hidden="true">
         {blurredBackdrop && (
-          <div className="pl-backdrop" style={{ backgroundImage: `url("${s.image}")` }} />
+          <div className="pl-backdrop" style={{ backgroundImage: `url("${s.thumbnail ?? s.image}")` }} />
         )}
       </div>
       <svg className="pl-string" aria-hidden="true">
@@ -312,7 +314,7 @@ export default function PolaroidLineCarousel({
       {slides.map((sl, i) => (
         <div key={i} className="pl-card" data-i={i} data-on={i === active ? "1" : "0"} ref={(el) => void (cards.current[i] = el)} aria-hidden={i === active ? undefined : true}>
           <div className="pl-print">
-            <div className="pl-shot"><img src={sl.image} alt={sl.alt || sl.title || ""} draggable={false} loading="lazy" decoding="async" /></div>
+            <div className="pl-shot"><img src={sl.image} srcSet={sl.srcSet} sizes={`${cardWidth}px`} alt={sl.alt || sl.title || ""} draggable={false} loading="lazy" decoding="async" /></div>
             <div className="pl-note">{sl.title || ""}</div>
           </div>
           <div className="pl-peg" />

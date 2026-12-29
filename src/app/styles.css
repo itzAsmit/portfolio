@@ -886,6 +886,10 @@
   }
 }
 
+.hero-photo-frame {
+  display: none;
+}
+
 /* Portrait screens: a cover crop would show a narrow slice of the photograph, so the photo
    box is presented in a classic 4:3 frame (its sides extend past the frame's own 1.78
    aspect, so the cover crop trims the dusk edges). The wall mask, the trail stencil and the
@@ -993,10 +997,6 @@
 
   [data-hero='frame'] .cover-type {
     top: calc(var(--header-height) + 2.5rem + (100vw - 2.5rem) * 0.75 + 1.75rem);
-  }
-
-  .hero-photo-frame {
-    display: none;
   }
 
   [data-hero='frame'] .hero-photo-frame {

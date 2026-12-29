@@ -2,6 +2,7 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { viteSingleFile } from 'vite-plugin-singlefile'
+import { responsiveImages } from './scripts/responsive-images.mjs'
 import { fileURLToPath } from 'node:url'
 import { existsSync, readdirSync, statSync } from 'node:fs'
 
@@ -56,7 +57,7 @@ export default defineConfig(({ command, mode }) => {
   return {
     base: mode === 'pages' ? './' : '/',
     publicDir: 'public',
-    plugins: [react(), tailwindcss(), singleFile ? viteSingleFile() : preloadCritical()],
+    plugins: [responsiveImages(singleFile), react(), tailwindcss(), singleFile ? viteSingleFile() : preloadCritical()],
     resolve: {
       alias: [{ find: /^@\//, replacement: fileURLToPath(new URL('./src/app/', import.meta.url)) }],
     },

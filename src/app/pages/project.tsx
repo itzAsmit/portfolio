@@ -27,7 +27,7 @@ function Shots({ shots, onZoom }: { shots: Shot[]; onZoom: (shot: Shot) => void 
         <figure key={shot.src}>
           {shot.caption && <figcaption className="mb-3 max-w-[70ch] text-[15px] font-medium leading-snug text-muted-foreground">{shot.caption}</figcaption>}
           <button type="button" onClick={() => onZoom(shot)} aria-label={`Enlarge image: ${shot.alt}`} className="block w-full cursor-zoom-in rounded-xl">
-            <img src={shot.src} alt="" width={shot.width} height={shot.height} loading="lazy" decoding="async" className={cn('h-auto w-full', screen)} />
+            <img src={shot.src} srcSet={shot.srcSet} sizes="auto, 100vw" alt="" width={shot.width} height={shot.height} loading="lazy" decoding="async" className={cn('h-auto w-full', screen)} />
           </button>
         </figure>
       ))}
@@ -140,8 +140,8 @@ function Compare({ before, after }: { before: Shot; after: Shot }) {
         className={cn('group/compare relative cursor-ew-resize touch-pan-y select-none overflow-hidden', screen, portrait && 'rounded-[13.5%/6.2%]')}
         style={{ '--split': '50%', aspectRatio: `${after.width} / ${after.height}` } as CSSProperties}
       >
-        <img src={after.src} alt={after.alt} width={after.width} height={after.height} loading="lazy" decoding="async" draggable={false} className="absolute inset-0 size-full object-cover" />
-        <img src={before.src} alt={before.alt} width={before.width} height={before.height} loading="lazy" decoding="async" draggable={false} className="absolute inset-0 size-full object-cover [clip-path:inset(0_calc(100%_-_var(--split))_0_0)]" />
+        <img src={after.src} srcSet={after.srcSet} sizes="auto, 100vw" alt={after.alt} width={after.width} height={after.height} loading="lazy" decoding="async" draggable={false} className="absolute inset-0 size-full object-cover" />
+        <img src={before.src} srcSet={before.srcSet} sizes="auto, 100vw" alt={before.alt} width={before.width} height={before.height} loading="lazy" decoding="async" draggable={false} className="absolute inset-0 size-full object-cover [clip-path:inset(0_calc(100%_-_var(--split))_0_0)]" />
         {/* On phone screens the labels sit mid-height, clear of the rounded corners, status bar and tab bar. */}
         <span aria-hidden="true" className={cn('absolute rounded-full bg-black/70 px-2.5 py-1 text-[13px] font-semibold text-white', portrait ? 'left-[5%] top-[40%]' : 'left-3 top-3')}>Before</span>
         <span aria-hidden="true" className={cn('absolute rounded-full bg-black/70 px-2.5 py-1 text-[13px] font-semibold text-white', portrait ? 'right-[5%] top-[40%]' : 'right-3 top-3')}>After</span>
@@ -258,7 +258,7 @@ function NextProject({ project }: { project: Project }) {
       </div>
       <img
         aria-hidden="true"
-        src={project.cover.src}
+        src={project.cover.src} srcSet={project.cover.srcSet} sizes="(min-width: 768px) 42vw, 100vw"
         alt=""
         width={project.cover.width}
         height={project.cover.height}
@@ -353,7 +353,7 @@ function CaseStudyPage({ project, study, filmLink }: { project: Project; study: 
               : 'mt-6 md:absolute md:inset-y-0 md:right-0 md:mt-0 md:flex md:w-[54%] md:items-center md:justify-center md:pr-10 md:pt-[var(--header-height)]',
           )}>
             <img
-              src={cover.src}
+              src={cover.src} srcSet={cover.srcSet} sizes="(min-width: 768px) 54vw, 100vw"
               alt={cover.alt}
               width={cover.width}
               height={cover.height}
@@ -524,7 +524,7 @@ function CaseStudyPage({ project, study, filmLink }: { project: Project; study: 
           {study.installation && (
             <section className="project-block mt-20" aria-labelledby="installation-title">
               <h2 id="installation-title" className={heading}>Install {project.name}</h2>
-              <p className={body}>{study.installation.requirements}</p>
+              <h3 className="mt-6 text-xl font-bold">Install prerequisites for your OS</h3>
               <div className="mt-6 grid gap-5">
                 {study.installation.platforms.map(({ name, commands }) => (
                   <div key={name}>
@@ -533,9 +533,8 @@ function CaseStudyPage({ project, study, filmLink }: { project: Project; study: 
                   </div>
                 ))}
               </div>
-              <h3 className="mt-10 text-xl font-bold">Install the CLI</h3>
-              <p className="mb-4 mt-2">Open a new terminal and run these commands on your system.</p>
-              <TerminalCommand command={`${study.installation.command}\nuv tool update-shell`} label="installation commands" />
+              <h3 className="mb-4 mt-10 text-xl font-bold">Install Python and Kinetiq in a new terminal</h3>
+              <TerminalCommand command={study.installation.command} label="installation commands" />
             </section>
           )}
 

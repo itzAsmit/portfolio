@@ -18,7 +18,7 @@ function WorkRow({ project }: { project: Project }) {
     >
       <div className="flex aspect-[3/2] items-center justify-center overflow-hidden rounded-[20px] p-[7%] md:col-span-5" style={{ backgroundColor: project.color }}>
         <img
-          src={project.cover.src}
+          src={project.cover.src} srcSet={project.cover.srcSet} sizes="(min-width: 768px) 42vw, 100vw"
           alt={project.cover.alt}
           width={project.cover.width}
           height={project.cover.height}
