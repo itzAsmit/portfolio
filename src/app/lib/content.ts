@@ -1,7 +1,7 @@
 import cameraPortrait from '../../assets/asmit-user.jpg'
 import cameraChip from '../../assets/asmit-user.jpg'
 import candid from '../../assets/asmit-user.jpg'
-import subject from '../../assets/asmit-cutout.png'
+import subject from '../../assets/asmit-cutout.webp'
 import benchScene from '../../assets/asmit-user.jpg'
 import ieiLogo from '../../assets/logos/iei sccse.png'
 import gdgLogo from '../../assets/logos/gdg.jpg'

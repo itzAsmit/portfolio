@@ -207,6 +207,7 @@ export function WorksWheel({
     if (!stage.h) return;
     let frame = 0;
     const { ringR, ringScale, drumR, bow } = metrics;
+    let painted = false;
 
     const draw = () => {
       frame = requestAnimationFrame(draw);
@@ -215,6 +216,8 @@ export function WorksWheel({
         target.current = p * (last + 1);
       }
       const gap = target.current - turn.current;
+      if (painted && gap === 0) return;
+      painted = true;
       if (Math.abs(gap) < 0.0005) turn.current = target.current;
       else turn.current += gap * (reduced ? 1 : EASE);
 
@@ -319,6 +322,8 @@ export function WorksWheel({
                       }}
                       onLoad={(event) => readAspect(i, event.currentTarget)}
                       src={item.image}
+                      loading="lazy"
+                      decoding="async"
                       alt={item.title}
                       draggable={false}
                       className="size-full object-cover"

@@ -1,8 +1,8 @@
-import algorandId from '../../assets/Designs/Algorand ID Card.png'
-import managementTeamPosts from '../../assets/Designs/Management Team Posts.png'
-import hackinverse1 from '../../assets/Designs/Hackinverse Poster I.png'
-import hackinverse2 from '../../assets/Designs/Hackinverse Poster II.png'
-import managementTeamPoster from '../../assets/Designs/Management Team Poster.png'
+import algorandId from '../../assets/Designs/Algorand ID Card.webp'
+import managementTeamPosts from '../../assets/Designs/Management Team Posts.webp'
+import hackinverse1 from '../../assets/Designs/Hackinverse Poster I.webp'
+import hackinverse2 from '../../assets/Designs/Hackinverse Poster II.webp'
+import managementTeamPoster from '../../assets/Designs/Management Team Poster.webp'
 
 export const designs = [
   { title: 'Algorand ID Cards', image: algorandId },

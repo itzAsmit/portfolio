@@ -8,6 +8,7 @@
     "check": "tsc -p tsconfig.json && node --test src/app/lib/routes.test.js src/app/lib/portrait-motion.test.js src/app/lib/contact.test.js src/app/lib/love.test.js",
     "build": "vite build",
     "build:pages": "vite build --mode pages",
+    "build:singlefile": "vite build --mode singlefile",
     "seal": "node scripts/seal-case-studies.mjs",
     "preview": "vite preview"
   },

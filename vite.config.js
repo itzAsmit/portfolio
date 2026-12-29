@@ -37,7 +37,7 @@ function preloadCritical() {
         // The home photo also supplies its wall mask.
         const hero = JSON.stringify([
           ['image', asset(/asmit-user-[\w-]+\.jpg$/)],
-          ['image', asset(/asmit-cutout-[\w-]+\.png$/)],
+          ['image', asset(/asmit-cutout-[\w-]+\.webp$/)],
         ])
         return [
           { tag: 'link', attrs: { rel: 'preload', href: asset(/mona-sans-latin-wdth-normal-[\w-]+\.woff2$/), as: 'font', type: 'font/woff2', crossorigin: true }, injectTo: 'head' },
@@ -50,18 +50,18 @@ function preloadCritical() {
 }
 
 export default defineConfig(({ command, mode }) => {
-  // `pages` is the GitHub Pages build: hashed files, lazy images and font subsets. Other builds stay single-file.
-  const pages = mode === 'pages'
-  if (command === 'build' && (mode === 'production' || pages)) checkSealed()
+  // Keep large media out of the HTML on all hosts. Only inline for explicit offline exports.
+  const singleFile = mode === 'singlefile'
+  if (command === 'build') checkSealed()
   return {
-    base: pages ? './' : '/',
+    base: mode === 'pages' ? './' : '/',
     publicDir: 'public',
-    plugins: [react(), tailwindcss(), pages ? preloadCritical() : viteSingleFile()],
+    plugins: [react(), tailwindcss(), singleFile ? viteSingleFile() : preloadCritical()],
     resolve: {
       alias: [{ find: /^@\//, replacement: fileURLToPath(new URL('./src/app/', import.meta.url)) }],
     },
     build: {
-      assetsInlineLimit: pages ? undefined : 10000000,
+      assetsInlineLimit: singleFile ? 10000000 : undefined,
       outDir: outDirs[mode] ?? outDirs.production,
       rollupOptions: { input: fileURLToPath(new URL(entries[mode] ?? entries.production, import.meta.url)) },
     },
