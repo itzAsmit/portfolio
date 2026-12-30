@@ -100,10 +100,12 @@ export function lidAmounts(phase, wink) {
   return { screenLeft: wink ? 0 : amount, screenRight: amount, brow }
 }
 
-// Keep wink starts 3.5 seconds apart, including the time the eyelid moves.
-export function planWink(elapsed = 0) {
-  const interval = 3500
-  return { delay: elapsed < interval ? interval - elapsed : interval, duration: 320, repeat: false }
+// The return to center is the lead-in for the first wink. Time subsequent
+// winks from the start of the previous one, including the lid movement.
+export function planWink(elapsed = 0, onReturn = false) {
+  const interval = 2500
+  const delay = elapsed < interval ? interval - elapsed : interval
+  return { delay: onReturn ? 0 : delay, duration: 320, repeat: false }
 }
 
 // Times are in milliseconds from the previous blink reopening. A pair

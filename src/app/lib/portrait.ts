@@ -51,6 +51,7 @@ export function followCursor(hero: HTMLElement, still: HTMLImageElement) {
   let idle = 0, nextView = 0
   let blinkTimer = 0, blinkStart = 0, blinkDuration = 0
   let repeatBlink = false, wink = false
+  let winkOnReturn = false
 
   function settled() {
     return !entry && yaw.value === headTarget.yaw && pitch.value === headTarget.pitch &&
@@ -64,10 +65,17 @@ export function followCursor(hero: HTMLElement, still: HTMLImageElement) {
     // A turn can replace a pending gesture, but never interrupt one in progress.
     if (!eyes || blinkDuration) return
     const forward = shouldWink(yaw.value, pitch.value, headTarget)
-    if (blinkTimer && forward === wink) return
-    window.clearTimeout(blinkTimer)
+    if (blinkTimer) {
+      if (forward === wink && !winkOnReturn) return
+      window.clearTimeout(blinkTimer)
+      blinkTimer = 0
+    }
+    // Let the turn finish before closing one eye. A pending ordinary
+    // blink must not play over the return gesture.
+    if (winkOnReturn && !forward) return
     wink = forward
-    const next = wink ? planWink(elapsedWink) : planBlink(repeatBlink)
+    const next = wink ? planWink(elapsedWink, winkOnReturn) : planBlink(repeatBlink)
+    winkOnReturn = false
     repeatBlink = false
     blinkTimer = window.setTimeout(() => {
       blinkTimer = 0
@@ -82,6 +90,7 @@ export function followCursor(hero: HTMLElement, still: HTMLImageElement) {
     window.clearTimeout(blinkTimer)
     blinkTimer = 0
     repeatBlink = false
+    winkOnReturn = false
     cancelAnimationFrame(raf)
     raf = 0
   }
@@ -117,6 +126,8 @@ export function followCursor(hero: HTMLElement, still: HTMLImageElement) {
       }
       const next = aim(face)
       if ((returning && next !== neutral) || (target === neutral) !== (next === neutral)) {
+        // Trigger once per exit, cancel on re-entry and avoid a double wink.
+        winkOnReturn = next === neutral && !(wink && blinkDuration > 0)
         entry = {
           start: now,
           head: { yaw: yaw.value, pitch: pitch.value },
