@@ -15,7 +15,8 @@ export function responsiveImages(singleFile) {
       const file = id.slice(0, -'?responsive'.length)
       this.addWatchFile(file)
       const input = await readFile(file)
-      const { width } = await sharp(input).metadata()
+      const { width, height } = await sharp(input).metadata()
+      if (!width || !height) throw new Error(`Missing image dimensions for ${file}`)
       const poster = file.includes('/Designs/')
       const max = Math.min(width, poster ? 1600 : 2560)
       const options = { quality: 92, smartSubsample: true }
@@ -35,7 +36,7 @@ export function responsiveImages(singleFile) {
       }
       const candidates = widths.map(w => `img${w} + " ${w}w"`).join(', ')
       const srcSet = singleFile ? 'undefined' : `[${candidates}].join(", ")`
-      return imports.join('\n') + `\nexport default {src: img${max}, thumbnail: img${widths[0]}, srcSet: ${srcSet}}`
+      return imports.join('\n') + `\nexport default {src: img${max}, thumbnail: img${widths[0]}, srcSet: ${srcSet}, aspectRatio: ${width / height}}`
     },
   }
 }

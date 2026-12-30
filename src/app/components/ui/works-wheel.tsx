@@ -25,6 +25,8 @@ export interface WorksWheelItem {
   /** Cover art. Any src an <img> takes. */
   image: string;
   srcSet?: string;
+  /** Original image width divided by height. */
+  aspectRatio: number;
   /** Where the card links to. Omit for a wheel that only browses. */
   href?: string;
 }
@@ -53,7 +55,7 @@ export interface WorksWheelProps extends Omit<
    decides whether they land inside the frame or run off it. */
 const CARD_H = 0.62; // front card height, of the stage
 const CARD_MAX_W = 0.34; // ... but never wider than this much of the stage
-const CARD_RATIO = 1.45; // card width / height (fallback before an image loads)
+const CARD_RATIO = 1.45; // reference width / height for desktop stage sizing
 const STEP = 40; // degrees between cards on the drum
 const DRUM = 2.22; // drum radius, in card heights - and everything below likewise
 const LENS = 2.7; // perspective distance
@@ -127,23 +129,6 @@ export function WorksWheel({
   const target = React.useRef(0);
   const [active, setActive] = React.useState(0);
   const [stage, setStage] = React.useState<Stage>({ w: 0, h: 0 });
-  // Width/height of each image, once loaded - every card takes its own
-  // aspect so posters show full dimensions instead of a cover crop.
-  const [aspects, setAspects] = React.useState<number[]>(() =>
-    items.map(() => CARD_RATIO),
-  );
-
-  React.useEffect(() => {
-    setAspects(items.map(() => CARD_RATIO));
-  }, [items]);
-
-  const readAspect = (i: number, el: HTMLImageElement | null) => {
-    if (!el || !el.naturalWidth || !el.naturalHeight) return;
-    const aspect = el.naturalWidth / el.naturalHeight;
-    setAspects((prev) =>
-      prev[i] === aspect ? prev : prev.map((v, j) => (j === i ? aspect : v)),
-    );
-  };
 
   const count = items.length;
   const last = Math.max(count - 1, 0);
@@ -173,6 +158,9 @@ export function WorksWheel({
   const compact = stage.w < 688;
   const metrics = React.useMemo(() => {
     const { w, h } = stage;
+    // Responsive images' natural dimensions depend on the sizes we compute here.
+    // Use source ratios so loading a poster cannot change its own layout.
+    const aspects = items.map((item) => item.aspectRatio);
     // Height is shared by every card; each card's width follows its own
     // aspect, capped by the stage so a panorama can't span the frame. The
     // ring's spacing math runs off the widest card to stay conservative.
@@ -200,7 +188,7 @@ export function WorksWheel({
       title: compact ? clamp(w * 0.045, 14, 20) : cardH * TITLE,
       index: cardH * INDEX,
     };
-  }, [stage, count, aspects, compact]);
+  }, [stage, count, items, compact]);
 
   // One pass per frame: ease toward the scroll's target, then write every
   // transform.
@@ -318,10 +306,6 @@ export function WorksWheel({
                 >
                   <span className="bg-muted shadow-foreground/12 relative block size-full overflow-hidden rounded-[5px] shadow-[0_18px_40px_-18px_var(--tw-shadow-color)]">
                     <img
-                      ref={(node) => {
-                        readAspect(i, node);
-                      }}
-                      onLoad={(event) => readAspect(i, event.currentTarget)}
                       src={item.image}
                       srcSet={item.srcSet}
                       sizes={stage.w ? `${Math.ceil(metrics.widths[i] ?? metrics.cardW)}px` : "(max-width: 767px) 88vw, 34vw"}
