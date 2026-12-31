@@ -11,19 +11,20 @@ export function responsiveImages(singleFile) {
     name: 'responsive-images',
     enforce: 'pre',
     async load(id) {
-      if (!id.endsWith('?responsive')) return
-      const file = id.slice(0, -'?responsive'.length)
+      const fullSize = id.endsWith('?full-webp')
+      if (!fullSize && !id.endsWith('?responsive')) return
+      const file = id.slice(0, id.lastIndexOf('?'))
       this.addWatchFile(file)
       const input = await readFile(file)
       const { width, height } = await sharp(input).metadata()
       if (!width || !height) throw new Error(`Missing image dimensions for ${file}`)
       const poster = file.includes('/Designs/')
-      const max = Math.min(width, poster ? 1600 : 2560)
+      const max = fullSize ? width : Math.min(width, poster ? 1600 : 2560)
       const options = { quality: 92, smartSubsample: true }
       const key = createHash('sha256').update(input).update(JSON.stringify(options))
         .update(sharp.versions.sharp).digest('hex').slice(0, 12)
       const sizes = poster ? [480, 768, 1120] : [640, 960, 1440, 1920]
-      const widths = singleFile ? [max] : [...sizes.filter(w => w < max * 0.9), max]
+      const widths = singleFile || fullSize ? [max] : [...sizes.filter(w => w < max * 0.9), max]
       const imports = []
       await mkdir(dir, { recursive: true })
       for (const w of widths) {
@@ -34,6 +35,7 @@ export function responsiveImages(singleFile) {
         }
         imports.push(`import img${w} from "/${dir}/${name}"`)
       }
+      if (fullSize) return imports[0] + `\nexport default img${max}`
       const candidates = widths.map(w => `img${w} + " ${w}w"`).join(', ')
       const srcSet = singleFile ? 'undefined' : `[${candidates}].join(", ")`
       return imports.join('\n') + `\nexport default {src: img${max}, thumbnail: img${widths[0]}, srcSet: ${srcSet}, aspectRatio: ${width / height}}`
