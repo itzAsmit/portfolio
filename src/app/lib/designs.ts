@@ -1,3 +1,4 @@
+import newYear from '../../assets/Designs/New Year.png?responsive'
 import algorandId from '../../assets/Designs/Algorand ID Card.png?responsive'
 import managementTeamPosts from '../../assets/Designs/Management Team Posts.png?responsive'
 import hackinverse1 from '../../assets/Designs/Hackinverse Poster I.png?responsive'
@@ -9,6 +10,7 @@ function design(title: string, { src, ...poster }: typeof algorandId) {
 }
 
 export const designs = [
+  design('New Year', newYear),
   design('Algorand ID Cards', algorandId),
   design('Management Team Posts', managementTeamPosts),
   design('Hackinverse Poster I', hackinverse1),
