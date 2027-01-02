@@ -100,12 +100,12 @@ export function lidAmounts(phase, wink) {
   return { screenLeft: wink ? 0 : amount, screenRight: amount, brow }
 }
 
-// Count the turn back to center as part of the 800 ms after pointer exit.
+// Count the turn back to center as part of the 1.2 seconds after pointer exit.
 // Subsequent winks are timed from the start of the previous wink.
 export function planWink(elapsed = 0, onReturn = false) {
   const interval = 2500
   const idleDelay = elapsed < interval ? interval - elapsed : interval
-  return { delay: onReturn ? Math.max(0, 800 - elapsed) : idleDelay, duration: 320, repeat: false }
+  return { delay: onReturn ? Math.max(0, 1200 - elapsed) : idleDelay, duration: 320, repeat: false }
 }
 
 // Times are in milliseconds from the previous blink reopening. A pair
