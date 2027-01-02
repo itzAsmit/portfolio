@@ -196,7 +196,7 @@ test('the brow follows the wink with a delay and settles without affecting norma
   for (const t of [.1, .35, .5, .8]) assert.equal(lidAmounts(t, false).brow, 0)
 })
 
-test('exiting the page winks as soon as the portrait faces forward', () => {
+test('the first wink starts 800 ms after pointer exit, including the turn back to center', () => {
   const center = { yaw: 0, pitch: 0 }
   for (const start of [{ yaw: 1, pitch: 0 }, { yaw: -.5, pitch: 0 }, { yaw: -1, pitch: 1 }]) {
     const yaw = { value: start.yaw, velocity: 0 }, pitch = { value: start.pitch, velocity: 0 }
@@ -206,9 +206,11 @@ test('exiting the page winks as soon as the portrait faces forward', () => {
       advanceHead(yaw, pitch, approachAim(start, center, elapsed), dt)
       elapsed += dt
     }
-    assert.ok(elapsed > 0 && elapsed < 1000)
-    assert.deepEqual(planWink(0, true), { delay: 0, duration: 320, repeat: false })
+    assert.ok(elapsed > 0 && elapsed < 800)
+    assert.deepEqual(planWink(elapsed, true), { delay: 800 - elapsed, duration: 320, repeat: false })
   }
+  assert.equal(planWink(0, true).delay, 800)
+  assert.equal(planWink(950, true).delay, 0)
 })
 
 test('idle winks start 2.5 seconds apart and skip missed intervals', () => {
